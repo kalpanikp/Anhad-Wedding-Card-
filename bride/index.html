@@ -53,8 +53,8 @@ a{color:inherit}
 @keyframes bkd{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.17) translate3d(0,-1.6%,0)}}
 #film{object-fit:cover;background:#140c07}
 #cv{opacity:0;transition:opacity .35s}
-#nameG{position:absolute;opacity:0;pointer-events:none;border-radius:50%;mix-blend-mode:screen;background:linear-gradient(100deg,rgba(255,214,140,0) 30%,rgba(255,226,160,.95) 48%,rgba(255,250,225,1) 50%,rgba(255,226,160,.95) 52%,rgba(255,214,140,0) 70%) no-repeat;background-size:250% 100%;animation:nmg 1.9s ease-in-out infinite;filter:blur(1.2px);box-shadow:0 0 18px 6px rgba(255,205,120,.25)}
-@keyframes nmg{0%{background-position:130% 0}100%{background-position:-30% 0}}
+#nameW{position:absolute;left:0;top:0;opacity:0;pointer-events:none;overflow:visible}
+#nameW text{fill:rgba(255,222,150,0);stroke:#ffe2a0;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;filter:drop-shadow(0 0 2px rgba(255,205,120,.95)) drop-shadow(0 0 6px rgba(255,190,90,.55))}
 #veil{background:rgba(18,8,4,1);opacity:0;pointer-events:none}
 #bloom{background:radial-gradient(ellipse at 50% 55%,rgba(255,236,196,.95),rgba(255,214,150,.5) 40%,rgba(255,200,130,0) 75%);opacity:0;transition:opacity .3s;pointer-events:none}
 #vig{background:radial-gradient(ellipse 120% 90% at 50% 46%,transparent 58%,rgba(10,5,2,.5));pointer-events:none}
@@ -270,7 +270,7 @@ a{color:inherit}
 <div id="backdrop"></div>
 <div id="col">
   <div id="cam">
-    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=15" poster="a/poster.webp?v=13" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="nameG"></div><canvas id="cv" class="L"></canvas>
+    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=15" poster="a/poster.webp?v=13" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><svg id="nameW" viewBox="0 0 1080 1920" preserveAspectRatio="none"><g transform="translate(569 1008) rotate(-8)" font-family="CG,serif" font-style="italic" font-weight="500" font-size="30"><text x="0">A</text><text x="18">n</text><text x="33">h</text><text x="48">a</text><text x="62">d</text></g></svg><canvas id="cv" class="L"></canvas>
     <img id="hd" class="L" alt=""></div>
     <img id="bk" class="L" src="a/bk.webp?v=9" alt="">
     <div id="seam"></div>
@@ -532,13 +532,25 @@ function rigStep(now) {
   const tf = `translate3d(${(-tiltX * 1.8).toFixed(2)}%,${(-tiltY * 1.3).toFixed(2)}%,0) scale(${z.toFixed(4)})`;
   if (tf !== rigStep.l) { rigStep.l = tf; rig.style.transform = tf; }
 }
-const nameG = $('#nameG');
-/* the hidden "Anhad" in her mehendi: a slow glint of gold light passes over it while the camera rests there */
+const nameW = $('#nameW'), nameL = [...nameW.querySelectorAll('text')];
+/* the hidden "Anhad" in her mehendi is written over in gold ink, letter by letter, as the guest scrolls onto her palms */
 function nameStep() {
-  const a = sm(330, 342, P) * (1 - sm(350, 353, P)); if (a < .01) { if (nameStep.v) { nameG.style.opacity = 0; nameStep.v = 0; } return; }
-  const r = { width: rig.offsetWidth, height: rig.offsetHeight }, k = Math.max(r.width / 1080, r.height / 1920), ox = (r.width - 1080 * k) / 2, oy = (r.height - 1920 * k) / 2;
-  const st = `left:${(ox + 556 * k).toFixed(1)}px;top:${(oy + 978 * k).toFixed(1)}px;width:${(104 * k).toFixed(1)}px;height:${(38 * k).toFixed(1)}px;opacity:${(a * .85).toFixed(3)}`;
-  if (st !== nameStep.l) { nameStep.l = st; nameG.style.cssText = st; } nameStep.v = 1;
+  const vis = sm(326, 331, P) * (1 - sm(349, 352.5, P));
+  if (vis < .01) { if (nameStep.v) { nameW.style.opacity = 0; nameStep.v = 0; } return; }
+  const w = rig.offsetWidth, h = rig.offsetHeight, k = Math.max(w / 1080, h / 1920);
+  const st = `left:${((w - 1080 * k) / 2).toFixed(1)}px;top:${((h - 1920 * k) / 2).toFixed(1)}px;width:${(1080 * k).toFixed(1)}px;height:${(1920 * k).toFixed(1)}px;opacity:${vis.toFixed(3)}`;
+  if (st !== nameStep.l) { nameStep.l = st; nameW.style.cssText = st; } nameStep.v = 1;
+  const pr = clamp((P - 330) / 14) * 5, done = sm(344, 347, P);
+  nameL.forEach((t, i) => { const q = clamp(pr - i * .9); t.style.strokeDashoffset = (90 * (1 - q)).toFixed(1); t.style.fill = `rgba(255,222,150,${(done * .45).toFixed(3)})`; });
+}
+/* the bhajan line lands on the reveal: first time the guest reaches the palms, the song moves to it */
+const LINE_T = 31.0; let lineDone = false;
+function lineCue() {
+  if (lineDone || P < 334 || P > 352) return; lineDone = true;
+  const b = $('#bgm'); if (!b.getAttribute('src') || b.paused) return;
+  if (ac && musicG) { const t = ac.currentTime, g = musicG.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + .7);
+    setTimeout(() => { try { b.currentTime = LINE_T; } catch (e) {} const t2 = ac.currentTime; g.cancelScheduledValues(t2); g.setValueAtTime(0, t2); g.linearRampToValueAtTime(intro ? 1 : MUSIC, t2 + 1.3); }, 720); }
+  else { try { b.currentTime = LINE_T; } catch (e) {} }
 }
 let lastY = -1, restT = 0, wasCut = false, lastT = 0;
 function frameLoop(now) {
@@ -556,7 +568,7 @@ function frameLoop(now) {
       if (dirty && render()) dirty = false;
     }
     camV = camV * .85 + Math.abs(P - Pprev) * .15; Pprev = P;
-    nameStep();
+    nameStep(); lineCue();
     if (y !== lastY && intro && lastY >= 0 && Math.abs(y - lastY) > 2) settleMusic();
     lastY = y; layers(y);
     railUpdate(y, now);
