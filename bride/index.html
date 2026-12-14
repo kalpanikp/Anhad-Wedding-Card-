@@ -55,7 +55,6 @@ a{color:inherit}
 #cv{opacity:0;transition:opacity .35s}
 #nameG{position:absolute;opacity:0;pointer-events:none;border-radius:50%;mix-blend-mode:screen;background:linear-gradient(100deg,rgba(255,214,140,0) 30%,rgba(255,226,160,.95) 48%,rgba(255,250,225,1) 50%,rgba(255,226,160,.95) 52%,rgba(255,214,140,0) 70%) no-repeat;background-size:250% 100%;animation:nmg 1.9s ease-in-out infinite;filter:blur(1.2px);box-shadow:0 0 18px 6px rgba(255,205,120,.25)}
 @keyframes nmg{0%{background-position:130% 0}100%{background-position:-30% 0}}
-#dbg{position:fixed;left:6px;top:6px;z-index:99;font:11px/1.35 monospace;color:#fff;background:rgba(0,0,0,.6);padding:5px 7px;border-radius:6px;pointer-events:none;white-space:pre}
 #veil{background:rgba(18,8,4,1);opacity:0;pointer-events:none}
 #bloom{background:radial-gradient(ellipse at 50% 55%,rgba(255,236,196,.95),rgba(255,214,150,.5) 40%,rgba(255,200,130,0) 75%);opacity:0;transition:opacity .3s;pointer-events:none}
 #vig{background:radial-gradient(ellipse 120% 90% at 50% 46%,transparent 58%,rgba(10,5,2,.5));pointer-events:none}
@@ -267,7 +266,7 @@ a{color:inherit}
 <div id="backdrop"></div>
 <div id="col">
   <div id="cam">
-    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=13" poster="a/poster.webp?v=13" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="nameG"></div><canvas id="cv" class="L"></canvas>
+    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=15" poster="a/poster.webp?v=13" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="nameG"></div><canvas id="cv" class="L"></canvas>
     <img id="hd" class="L" alt=""></div>
     <img id="bk" class="L" src="a/bk.webp?v=9" alt="">
     <div id="seam"></div>
@@ -429,7 +428,7 @@ const pad = i => String(i).padStart(3, '0');
    The short intro (seal → curtains) is a streamed video.
    ========================================================= */
 const film = $('#film'), cam = $('#cam'), hd = $('#hd'), op = film, cv = $('#cv'), cx = cv.getContext('2d', { alpha: false });
-const FPS12 = 12, AV = '13';
+const FPS12 = 12, AV = '15';
 let P = 0, Pt = 0, Pprev = 0, camV = 0, dirty = false, mode = 'video';
 const hiFeed = () => {}, hdShow = () => {}, loadRange = () => {}, netPlan = () => {};
 let W = 0, H = 0, CS = 1;
@@ -488,6 +487,15 @@ function decWant(force) {
     toBmp(FB[i]).then(bm => { if (FM[i] === 1) { FM[i] = bm; dirty = true; } else if (bm.close) bm.close(); }, () => { FM[i] = null; }).finally(() => { decFl--; decWant(true); });
   }
 }
+/* full-HD frame when the camera comes to rest: only the frame being looked at is fetched */
+let hdI = -1, hdB = null, hdA = 0, hdWant = -1, idleT = 0;
+function requestHD(r) {
+  if (hdI === r || hdWant === r) return; hdWant = r;
+  fetch(`a/h/${pad(r)}.webp?v=${AV}`).then(x => x.ok ? x.blob() : Promise.reject()).then(toBmp).then(b => {
+    if (hdWant !== r) { if (b.close) b.close(); return; }
+    if (hdB && hdB.close) hdB.close(); hdB = b; hdI = r; hdA = 0; dirty = true;
+  }).catch(() => { if (hdWant === r) hdWant = -1; });
+}
 function cover(im, a) { const iw = im.width || im.naturalWidth, ih = im.height || im.naturalHeight, s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s; cx.globalAlpha = a; cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); cx.globalAlpha = 1; }
 const bm = i => { const b = FM[i]; return b && b !== 1 ? b : null; };
 function near(i) { for (let k = 1; k < 10; k++) { const a = bm(i - k) || bm(i + k); if (a) return a; } return null; }
@@ -495,7 +503,9 @@ function render() {
   const i0 = Math.min(NF - 1, Math.floor(P)), a = P - i0, cut = i0 === CUT_AT;
   const A = bm(i0), B = a > .015 && !cut ? bm(i0 + 1) : null;
   if (!A) { const n = near(i0); if (n) cover(n, 1); return false; }
-  cover(A, 1); if (B) cover(B, a); return !(a > .015 && !cut && !B);
+  cover(A, 1); if (B) cover(B, a);
+  if (hdB && hdA > 0 && Math.abs(P - hdI) < .03) cover(hdB, hdA);
+  return !(a > .015 && !cut && !B);
 }
 /* after the intro, hand over from the video to the frames as soon as the opening frame is ready */
 function tryTouch() {
@@ -518,7 +528,7 @@ function rigStep(now) {
   const tf = `translate3d(${(-tiltX * 1.8).toFixed(2)}%,${(-tiltY * 1.3).toFixed(2)}%,0) scale(${z.toFixed(4)})`;
   if (tf !== rigStep.l) { rigStep.l = tf; rig.style.transform = tf; }
 }
-const nameG = $('#nameG'), DBG = /debug=1/.test(location.search) ? document.body.appendChild(Object.assign(document.createElement('div'), { id: 'dbg' })) : null;
+const nameG = $('#nameG');
 /* the hidden "Anhad" in her mehendi: a slow glint of gold light passes over it while the camera rests there */
 function nameStep() {
   const a = sm(330, 342, P) * (1 - sm(350, 353, P)); if (a < .01) { if (nameStep.v) { nameG.style.opacity = 0; nameStep.v = 0; } return; }
@@ -534,13 +544,15 @@ function frameLoop(now) {
     if (mode === 'video') tryTouch();
     else {
       let want = targetFrame(y); const c = Math.round(want); if (Math.abs(c - lastPlan) >= 20) { lastPlan = c; netPlan2(c); }
+      if (y !== lastY) idleT = now; if (now - idleT > 170) want = Math.round(want);
       want = want >= P ? Math.min(want, frontier(P)) : Math.max(want, backstop(P));
       Pt = want; const diff = Pt - P; P = Math.abs(diff) > 90 ? Pt : P + diff * (1 - Math.exp(-dt / 120)); if (Math.abs(Pt - P) < .003) P = Pt;
-      if (Math.abs(diff) > .003) { dirty = true; decWant(false); }
+      if (Math.abs(diff) > .003) { dirty = true; decWant(false); if (hdA > 0) hdA = Math.max(0, hdA - dt / 90); }
+      else if (now - idleT > 170 && P === Math.round(P)) { requestHD(P); if (hdB && hdI === P && hdA < 1) { hdA = Math.min(1, hdA + dt / 260); dirty = true; } }
       if (dirty && render()) dirty = false;
     }
     camV = camV * .85 + Math.abs(P - Pprev) * .15; Pprev = P;
-    nameStep(); if (DBG && (DBG.n = (DBG.n || 0) + 1) % 8 === 0) DBG.textContent = `mode ${mode}\nframes ${nLoaded}/${NF}\nP ${P.toFixed(1)} → ${targetFrame(y).toFixed(1)}\nready to ${mode === 'touch' ? frontier(P) : '-'}\nfps ${Math.round(1000 / Math.max(1, dt))}`;
+    nameStep();
     if (y !== lastY && intro && lastY >= 0 && Math.abs(y - lastY) > 2) settleMusic();
     lastY = y; layers(y);
     railUpdate(y, now);
