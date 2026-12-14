@@ -138,7 +138,7 @@ a{color:inherit}
 #rail .dm.now:before{transform:rotate(45deg) scale(1.25);background:#fff0c4;box-shadow:0 0 8px 2px rgba(255,214,140,.8)}
 #rail .rl{position:absolute;right:13px;top:0;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;padding:14px 0;font:600 9.5px/1 var(--l);letter-spacing:.26em;text-transform:uppercase;color:#fbefd6;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4);opacity:0;transition:opacity .5s,transform .5s var(--ease)}
 #rail .rl.show{opacity:1}
-#filmZone{height:820vh}
+#filmZone{height:900vh}
 
 /* ── the stationery suite: cotton-paper cards that stack as you scroll ── */
 #suite{position:relative;z-index:1;padding-top:0}
@@ -453,9 +453,12 @@ function measure() {
   if (typeof chMeasure === 'function' && window.sheetsReady) chMeasure();
 }
 const yOpen = () => zF0 + (zF1 - zF0) * OPEN_SHARE;
+/* moments the film holds on while the guest keeps scrolling: [frame, length in frame-units of scroll] */
+const HOLDS = [[350, 46]], HOLD_SUM = HOLDS.reduce((a, h) => a + h[1], 0), FILM_L = F_BOW - F_OPEN + HOLD_SUM;
+function filmAt(q) { let f = F_OPEN + q * FILM_L; for (const [fh, hl] of HOLDS) { if (f < fh) break; if (f <= fh + hl) return fh; f -= hl; } return Math.min(F_BOW, f); }
 function targetFrame(y) {
   if (y < yOpen()) return F_OPEN;
-  if (y <= zF1) return F_OPEN + (F_BOW - F_OPEN) * clamp((y - yOpen()) / (zF1 - yOpen()));
+  if (y <= zF1) return filmAt(clamp((y - yOpen()) / (zF1 - yOpen())));
   if (y < zC0) return F_BOW;
   return F_DUSK0 + (F_END - F_DUSK0) * clamp((y - zC0) / (zC1 - zC0));
 }
@@ -660,7 +663,7 @@ CH.forEach((n, i) => { const d = document.createElement('button'); d.className =
   d.addEventListener('click', () => { if (opened && chY.length) { scrollTo({ top: chY[i], behavior: 'smooth' }); if (navigator.vibrate) navigator.vibrate(6); } }); rail.appendChild(d); });
 const dms = [...rail.querySelectorAll('.dm')], rl = rail.querySelector('.rl'), rdot = rail.querySelector('.dot'), rfill = rail.querySelector('.fill');
 function chMeasure() {
-  const yAt = f => yOpen() + (f - F_OPEN) / (F_BOW - F_OPEN) * (zF1 - yOpen());
+  const yAt = f => yOpen() + (f - F_OPEN + HOLDS.reduce((a, h) => a + (h[0] < f ? h[1] : 0), 0)) / FILM_L * (zF1 - yOpen());
   chY = [yOpen(), yAt(F_POV), ...sheets.map((sh, i) => suiteTop + sh.offsetTop - (vh / 2 - sh.offsetHeight / 2 + i * .013 * vh) + 2)];
 }
 function railUpdate(y, now) {
