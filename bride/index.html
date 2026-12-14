@@ -519,7 +519,8 @@ function tryTouch() {
 
 /* ---- the lens: slow push-in, a soft breath, and the phone's tilt as depth ---- */
 const rig = $('#rig'); let tiltX = 0, tiltY = 0, tgX = 0, tgY = 0, beta0 = null;
-function onTilt(e) { if (e.gamma == null) return; if (beta0 == null) beta0 = e.beta; tgX = clamp(e.gamma / 28, -1, 1); tgY = clamp((e.beta - beta0) / 28, -1, 1); }
+let tiltOn = 0;
+function onTilt(e) { if (e.gamma == null) return; tiltOn = 1; if (beta0 == null) beta0 = e.beta; tgX = clamp(e.gamma / 28, -1, 1); tgY = clamp((e.beta - beta0) / 28, -1, 1); }
 function askTilt() {
   const D = window.DeviceOrientationEvent; if (!D) return;
   if (typeof D.requestPermission === 'function') D.requestPermission().then(s => { if (s === 'granted') addEventListener('deviceorientation', onTilt); }).catch(() => {});
@@ -527,8 +528,8 @@ function askTilt() {
 }
 function rigStep(now) {
   tiltX += (tgX - tiltX) * .06; tiltY += (tgY - tiltY) * .06;
-  const z = 1.05 + .03 * clamp((P - F_OPEN) / (F_BOW - F_OPEN)) + .006 * Math.sin(now / 2600);
-  const tf = `translate3d(${(-tiltX * 1.8).toFixed(2)}%,${(-tiltY * 1.3).toFixed(2)}%,0) scale(${z.toFixed(4)})`;
+  const z = 1 + .022 * tiltOn + .012 * clamp((P - F_OPEN) / (F_BOW - F_OPEN)) + .003 * (1 + Math.sin(now / 2600));
+  const tf = `translate3d(${(-tiltX * .9).toFixed(2)}%,${(-tiltY * .7).toFixed(2)}%,0) scale(${z.toFixed(4)})`;
   if (tf !== rigStep.l) { rigStep.l = tf; rig.style.transform = tf; }
 }
 const palmL = $('#palmL');
