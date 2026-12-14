@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toshi & Anhad · Anand Karaj</title>
 <meta name="theme-color" content="#140c07">
-<link rel="preload" as="image" href="a/poster.webp?v=10">
+<link rel="preload" as="image" href="a/poster.webp?v=12">
 <link rel="preload" as="image" href="a/seal.webp">
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cormorant-garamond-latin-300-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cinzel-latin-500-normal.woff2" crossorigin>
@@ -37,14 +37,14 @@ body{font-family:var(--d);color:var(--ivory);-webkit-font-smoothing:antialiased;
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=10) center/cover;filter:blur(30px) brightness(.3);z-index:0}
+#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=12) center/cover;filter:blur(30px) brightness(.3);z-index:0}
 #col{position:relative;width:var(--W);margin:0 auto;z-index:1;container-type:inline-size}
 .lab{font:500 2.4cqw/1.6 var(--l);letter-spacing:.26em;padding-left:.26em;text-transform:uppercase}
 .L{position:absolute;inset:0;width:100%;height:100%}
 .foil{background:var(--goldfoil);background-size:260% 100%;background-position:calc(var(--sh,0) * 100%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 .12cqw 0 rgba(255,255,255,.85)) drop-shadow(0 -.05cqw 0 rgba(70,40,10,.3))}
 
 /* the camera: one sticky layer behind the whole page */
-#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=10) center/cover;z-index:0}
+#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=12) center/cover;z-index:0}
 #cam canvas,#cam img.L,#cam video{position:absolute;inset:0;width:100%;height:100%}
 #cam img.L,#cam video{object-fit:cover}
 #hd{opacity:0}
@@ -52,6 +52,7 @@ a{color:inherit}
 #bk{opacity:0;transform:scale(1.08);animation:bkd 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes bkd{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.17) translate3d(0,-1.6%,0)}}
 #film{object-fit:cover;background:#140c07}
+#cv{opacity:0;transition:opacity .35s}
 #veil{background:rgba(18,8,4,1);opacity:0;pointer-events:none}
 #bloom{background:radial-gradient(ellipse at 50% 55%,rgba(255,236,196,.95),rgba(255,214,150,.5) 40%,rgba(255,200,130,0) 75%);opacity:0;transition:opacity .3s;pointer-events:none}
 #vig{background:radial-gradient(ellipse 120% 90% at 50% 46%,transparent 58%,rgba(10,5,2,.5));pointer-events:none}
@@ -96,13 +97,13 @@ a{color:inherit}
 .cap .lab{color:#f3e2bd;margin-bottom:2.2cqw;text-shadow:var(--foil)}
 .cap .nm{font:300 13cqw/1.02 var(--d);color:var(--ivory);text-shadow:var(--foil)}
 .cap .nm i{display:block;font:italic 300 6.4cqw/1.1 var(--d);color:var(--gold-l);margin:.6cqw 0}
-#c1{top:calc(env(safe-area-inset-top) + 12.5%);bottom:auto;opacity:1;z-index:5}
-#c1 .lab{color:#7e5014;text-shadow:0 0 .8cqw rgba(255,242,215,.95),0 0 3.4cqw rgba(255,228,185,.7);margin-bottom:1.6cqw}
-#c1 .nm{color:#4a1410;text-shadow:.14cqw .12cqw .05cqw rgba(255,238,205,.9),0 0 1.2cqw rgba(255,234,196,.8),0 0 5.5cqw rgba(255,214,160,.6)}
-#c1 .nm i{color:#a2701e;text-shadow:0 0 1cqw rgba(255,240,205,.95),0 0 4cqw rgba(255,220,170,.6)}
-#c1 .dt{font:italic 400 4.4cqw/1.3 var(--d);color:#5d2a18;margin-top:2.6cqw;text-shadow:0 0 1cqw rgba(255,240,212,.95),0 0 4cqw rgba(255,226,180,.6)}
+#c1{top:auto;bottom:calc(env(safe-area-inset-bottom) + 15%);opacity:1;z-index:5}
+#c1 .lab{color:#ecd29a;text-shadow:0 1px 3px rgba(30,6,4,.85),0 0 3cqw rgba(30,6,4,.6);margin-bottom:1.6cqw}
+#c1 .nm{color:#fcf3df;text-shadow:0 .2cqw .5cqw rgba(30,6,4,.8),0 0 2.4cqw rgba(255,214,150,.3),0 0 7cqw rgba(30,6,4,.6)}
+#c1 .nm i{color:#e8c37a;text-shadow:0 1px 3px rgba(30,6,4,.85)}
+#c1 .dt{font:italic 400 4.4cqw/1.3 var(--d);color:#f3e2bf;margin-top:2.6cqw;text-shadow:0 1px 3px rgba(30,6,4,.9),0 0 3cqw rgba(30,6,4,.55)}
 #c1 .nm span,#fin .nm span{display:inline-block}
-#c1:before{content:"";position:absolute;left:-6%;right:-6%;top:-14%;bottom:-16%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 58% 52% at 50% 50%,rgba(255,247,231,.86) 0%,rgba(255,244,224,.66) 42%,rgba(255,240,218,.28) 66%,rgba(255,240,218,0) 82%);filter:blur(2px)}
+#c1:before{content:"";position:absolute;left:-30%;right:-30%;top:-40%;bottom:-60%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 55%,rgba(24,8,4,.55) 0%,rgba(24,8,4,.32) 45%,rgba(24,8,4,0) 75%)}
 #c2 .gur{font:600 6.8cqw/1.4 var(--g);color:#f6e2ad;text-shadow:var(--foil)}
 #c2 .tr{font:italic 400 5cqw/1.3 var(--d);color:var(--ivory);margin-top:1.6cqw;text-shadow:var(--foil)}
 #c2 .lab{margin:3cqw 0 0;color:#dcc492;font-size:2.2cqw}
@@ -132,7 +133,7 @@ a{color:inherit}
 #rail .dm.now:before{transform:rotate(45deg) scale(1.25);background:#fff0c4;box-shadow:0 0 8px 2px rgba(255,214,140,.8)}
 #rail .rl{position:absolute;right:13px;top:0;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;padding:14px 0;font:600 9.5px/1 var(--l);letter-spacing:.26em;text-transform:uppercase;color:#fbefd6;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4);opacity:0;transition:opacity .5s,transform .5s var(--ease)}
 #rail .rl.show{opacity:1}
-#filmZone{height:520vh}
+#filmZone{height:600vh}
 
 /* ── the stationery suite: cotton-paper cards that stack as you scroll ── */
 #suite{position:relative;z-index:1;padding-top:0}
@@ -263,7 +264,7 @@ a{color:inherit}
 <div id="backdrop"></div>
 <div id="col">
   <div id="cam">
-    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=10" poster="a/poster.webp?v=10" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video>
+    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=12" poster="a/poster.webp?v=12" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><canvas id="cv" class="L"></canvas>
     <img id="hd" class="L" alt=""></div>
     <img id="bk" class="L" src="a/bk.webp?v=9" alt="">
     <div id="seam"></div>
@@ -280,7 +281,7 @@ a{color:inherit}
     <div id="tapHint"><span class="lab">Touch the seal</span></div>
     <canvas id="dust" class="L"></canvas>
     <div class="cap" id="c1"><div class="lab">The Anand Karaj of</div><div class="nm"><span class="bN">Toshi</span><i>&amp;</i><span class="gN">Anhad</span></div><div class="dt" id="c1d"></div></div>
-    <div class="cap" id="c2"><div class="tr">With her mother’s blessing,<br>a new beginning</div><div class="lab">The palla</div></div>
+    <div class="cap" id="c2"><div class="gur">ਏਕ ਜੋਤਿ ਦੁਇ ਮੂਰਤੀ</div><div class="tr">One light, in two forms</div><div class="lab">Sri Guru Granth Sahib Ji · Ang 788</div></div>
     <div id="scrollHint"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg><span class="lab">Scroll to enter</span></div>
   </div>
 
@@ -367,7 +368,7 @@ a{color:inherit}
   </div>
 </div>
 
-<audio id="bgm" preload="auto" playsinline loop></audio><!-- add the Shree Ganesh track: src="a/bed.mp3" -->
+<audio id="bgm" src="a/bed.mp3?v=12" preload="auto" playsinline loop></audio>
 <nav id="rail" aria-label="Sections"><i class="ln"></i><i class="fill"></i><b class="dot"></b><span class="rl"></span></nav>
 <div id="chrome"><button class="chip" id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="#fbefd6" stroke-width="1.7"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fbefd6" stroke="none"/><path id="wave" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/></svg></button></div>
 
@@ -412,28 +413,31 @@ const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 
    LO (540px) for the whole film, always ready, smooth while moving;
    HI (1080px AVIF) streamed around the camera, takes over as it slows.
    ========================================================= */
-const J_N = 475, F_OPEN = 61, F_BOW = 414.5, F_DUSK0 = 415, F_END = 474, F_GUR = 282, OPEN_SHARE = .13;
+const J_N = 570, F_OPEN = 61, F_BOW = 509.5, F_DUSK0 = 510, F_END = 569, F_GUR = 454, OPEN_SHARE = .12;
 /* one continuous shot: veil curtains part 0–60 · drift to her 60–67 · mother's chunni over her eyes 67–117 · twirl 117–178 · Ganesh 178–273 · mother's palla 273–333 · the palla leads to him 333–358 · walking to the Gurdwara together 358–414 · Gurdwara at sunset 415–474 */
 const F_TW0 = 121, F_TW1 = 178, F_POV = 178, F_PAL = 273, F_MID = 90;
+const STOPS = [5.08, 9.75, 14.83, 19.92, 29.25, 35.70, 42.46, 47.45], NF = 570, CUT_AT = 509;
 const pad = i => String(i).padStart(3, '0');
 /* =========================================================
-   FILM — one streamed video (like a reel: starts in a second, no big
-   download). Scroll moves between chapters; each chapter then plays as
-   real 24 fps video and rests on its last frame. Scrolling back seeks
-   to the previous rest.
+   FILM — two modes.
+   1) VIDEO (instant, any phone): one streamed video; a small scroll
+      plays the next chapter, which rests on its last frame.
+   2) TOUCH (once the light frames have arrived in the background):
+      the scroll drives the film frame by frame, gliding, like the
+      groom invite. The switch happens on a matching frame, unseen.
    ========================================================= */
-const film = $('#film'), cam = $('#cam'), hd = $('#hd'), op = film;
-const STOPS = [5.08, 9.75, 14.83, 22.75, 27.79, 34.54, 39.5];
-const NCH = 5, FPS12 = 12;
-let P = 0, Pt = 0, Pprev = 0, camV = 0, dirty = false;
-const loadRange = () => {}, netPlan = () => {}, decWant = () => {}, hiFeed = () => {}, hdShow = () => {}, render = () => true;
+const film = $('#film'), cam = $('#cam'), hd = $('#hd'), op = film, cv = $('#cv'), cx = cv.getContext('2d', { alpha: false });
+const NCH = STOPS.length - 2, FPS12 = 12, AV = '12';
+let P = 0, Pt = 0, Pprev = 0, camV = 0, dirty = false, mode = 'video';
+const hiFeed = () => {}, hdShow = () => {}, loadRange = () => {}, netPlan = () => {};
 let W = 0, H = 0, CS = 1;
 function size() {
-  const r = cam.getBoundingClientRect();
+  const r = cam.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
   CS = Math.max(r.width / 1080, r.height / 1920);
   const sw = $('#sealW'); sw.style.width = (380 * CS) + 'px'; sw.style.left = (r.width / 2) + 'px'; sw.style.top = (r.height / 2 + 5 * CS) + 'px';
   $('#tapHint').style.top = (r.height / 2 + 330 * CS) + 'px';
-  if (W === Math.round(r.width) && H && Math.abs(r.height - H) / H < .2) return; W = Math.round(r.width); H = Math.round(r.height); sizeFx();
+  let nw = Math.round(r.width * d), nh = Math.round(r.height * d); const k = Math.min(1, 1080 / nw); nw = Math.round(nw * k); nh = Math.round(nh * k);
+  if (W && nw === W && Math.abs(nh - H) / H < .2) return; W = cv.width = nw; H = cv.height = nh; cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; sizeFx(); dirty = true;
 }
 const filmZone = $('#filmZone'), closeZone = $('#closeZone'), suite = $('#suite');
 let opened = false, vh = innerHeight, zF0 = 0, zF1 = 1, zC0 = 0, zC1 = 1, suiteTop = 0;
@@ -445,33 +449,98 @@ function measure() {
   if (typeof chMeasure === 'function' && window.sheetsReady) chMeasure();
 }
 const yOpen = () => zF0 + (zF1 - zF0) * OPEN_SHARE;
-/* a small scroll (about a fifth of a screen) is enough to start the next chapter */
-function stopFor(y) {
-  if (y <= zF1) return Math.min(NCH, Math.max(0, Math.floor(clamp((y - yOpen()) / (zF1 - yOpen())) * NCH + .8)));
-  return y < zC0 ? NCH : NCH + 1;
-}
+const uOf = y => clamp((y - yOpen()) / (zF1 - yOpen())) * NCH;
+function stopFor(y) { if (y <= zF1) return Math.min(NCH, Math.max(0, Math.floor(uOf(y) + .8))); return y < zC0 ? NCH : NCH + 1; }
 const yStop = k => yOpen() + k / NCH * (zF1 - yOpen());
-const targetFrame = y => STOPS[stopFor(y)] * FPS12;
-let lastY = -1, restT = 0, wasCut = false, lastT = 0, goal = STOPS[0], seeking = false;
+/* touch mode: chapter k unrolls while u goes from k-.8 to k-.1, then rests (same trigger points as video mode) */
+function scrubFrame(y) {
+  if (y > zF1) { if (y < zC0) return STOPS[NCH] * FPS12; return (STOPS[NCH] + (STOPS[NCH + 1] - STOPS[NCH]) * clamp((y - zC0) / (zC1 - zC0))) * FPS12; }
+  const u = uOf(y), k = Math.min(NCH, Math.max(0, Math.floor(u + .8))); if (!k) return STOPS[0] * FPS12;
+  const f = clamp((u - (k - .8)) / .7); return (STOPS[k - 1] + (STOPS[k] - STOPS[k - 1]) * f) * FPS12;
+}
+const targetFrame = y => mode === 'touch' ? scrubFrame(y) : STOPS[stopFor(y)] * FPS12;
+
+/* ---- light frames for touch mode: streamed after the intro, decoded off the main thread near the camera ---- */
+const FB = new Array(NF), FM = new Array(NF), FP = new Set(); let netQ = [], netFl = 0, nLoaded = 0, framesReady = false;
+const fsrc = i => `a/s/${pad(i)}.webp?v=${AV}`;
+function netPump() {
+  while (netFl < 4 && netQ.length) {
+    const i = netQ.shift(); if (FB[i] || FP.has(i)) continue; FP.add(i); netFl++;
+    fetch(fsrc(i)).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { FB[i] = b; nLoaded++; if (nLoaded >= NF) framesReady = true; })
+      .catch(() => { setTimeout(() => { netQ.push(i); netPump(); }, 2000); }).finally(() => { FP.delete(i); netFl--; netPump(); });
+  }
+}
+function framesStart() { if (framesStart.on) return; const bf = film.buffered, end = bf.length ? bf.end(bf.length - 1) : 0; if (!film.duration || end < film.duration - .6) { setTimeout(framesStart, 1500); return; } framesStart.on = 1; const c = Math.round(P), o = []; for (let i = c; i < NF; i++) o.push(i); for (let i = c - 1; i >= 0; i--) o.push(i); netQ = o; netPump(); }
+const RB = 10, RF = 24; let decFl = 0, decC = -1;
+const toBmp = b => window.createImageBitmap ? createImageBitmap(b) : new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(b); });
+function decWant(force) {
+  const c = Math.round(P); if (!force && c === decC) return; decC = c;
+  const dir = Pt >= P ? 1 : -1, lo = c - (dir > 0 ? RB : RF) - 4, hi = c + (dir > 0 ? RF : RB) + 4;
+  for (let i = 0; i < NF; i++) { const b = FM[i]; if (b && b !== 1 && (i < lo || i > hi)) { if (b.close) b.close(); FM[i] = null; } }
+  for (let k = 0; k <= RF && decFl < 3; k++) for (const i of k <= RB ? [c + k * dir, c - k * dir] : [c + k * dir]) {
+    if (decFl >= 3) break; if (i < 0 || i >= NF || FM[i] || !FB[i]) continue;
+    FM[i] = 1; decFl++;
+    toBmp(FB[i]).then(bm => { if (FM[i] === 1) { FM[i] = bm; dirty = true; } else if (bm.close) bm.close(); }, () => { FM[i] = null; }).finally(() => { decFl--; decWant(true); });
+  }
+}
+function cover(im, a) { const iw = im.width || im.naturalWidth, ih = im.height || im.naturalHeight, s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s; cx.globalAlpha = a; cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); cx.globalAlpha = 1; }
+const bm = i => { const b = FM[i]; return b && b !== 1 ? b : null; };
+function near(i) { for (let k = 1; k < 10; k++) { const a = bm(i - k) || bm(i + k); if (a) return a; } return null; }
+function render() {
+  const i0 = Math.min(NF - 1, Math.floor(P)), a = P - i0, cut = i0 === CUT_AT;
+  const A = bm(i0), B = a > .015 && !cut ? bm(i0 + 1) : null;
+  if (!A) { const n = near(i0); if (n) cover(n, 1); return false; }
+  cover(A, 1); if (B) cover(B, a); return !(a > .015 && !cut && !B);
+}
+/* switch to touch mode on a frame where both modes show the same picture */
+function tryTouch(y) {
+  if (mode !== 'video' || !framesReady || !film.paused || seeking) return;
+  const f = film.currentTime * FPS12; if (Math.abs(scrubFrame(y) - f) > 1.2) return;
+  P = Pt = Pprev = f; decWant(true);
+  if (!bm(Math.floor(P))) return;
+  mode = 'touch'; render(); cv.style.opacity = 1; dirty = true;
+}
+
+/* ---- video mode ---- */
+let goal = STOPS[0], seeking = false;
 function drive() {
   const t = film.currentTime;
   if (goal < t - .08) { if (!seeking) { film.pause(); seeking = true; film.currentTime = goal; film.addEventListener('seeked', () => { seeking = false; }, { once: true }); } return; }
   if (goal > t + .03) { const gap = goal - t, r = gap > 10 ? 3 : gap > 6 ? 2 : 1; if (film.playbackRate !== r) film.playbackRate = r; if (film.paused && !seeking) film.play().catch(() => {}); }
   else if (!film.paused) film.pause();
 }
-/* a calm lens: one slow push-in across the film */
-const rig = $('#rig');
-function rigStep() { const z = (1.0 + .035 * clamp((P - F_OPEN) / (F_BOW - F_OPEN))).toFixed(4); if (z !== rigStep.l) { rigStep.l = z; rig.style.transform = `scale(${z})`; } }
+
+/* ---- the lens: slow push-in, a soft breath, and the phone's tilt as depth ---- */
+const rig = $('#rig'); let tiltX = 0, tiltY = 0, tgX = 0, tgY = 0, beta0 = null;
+function onTilt(e) { if (e.gamma == null) return; if (beta0 == null) beta0 = e.beta; tgX = clamp(e.gamma / 28, -1, 1); tgY = clamp((e.beta - beta0) / 28, -1, 1); }
+function askTilt() {
+  const D = window.DeviceOrientationEvent; if (!D) return;
+  if (typeof D.requestPermission === 'function') D.requestPermission().then(s => { if (s === 'granted') addEventListener('deviceorientation', onTilt); }).catch(() => {});
+  else addEventListener('deviceorientation', onTilt);
+}
+function rigStep(now) {
+  tiltX += (tgX - tiltX) * .06; tiltY += (tgY - tiltY) * .06;
+  const z = 1.05 + .03 * clamp((P - STOPS[0] * FPS12) / ((STOPS[NCH] - STOPS[0]) * FPS12)) + .006 * Math.sin(now / 2600);
+  const tf = `translate3d(${(-tiltX * 1.8).toFixed(2)}%,${(-tiltY * 1.3).toFixed(2)}%,0) scale(${z.toFixed(4)})`;
+  if (tf !== rigStep.l) { rigStep.l = tf; rig.style.transform = tf; }
+}
+let lastY = -1, restT = 0, wasCut = false, lastT = 0;
 function frameLoop(now) {
-  lastT = now;
+  const dt = Math.min(48, now - (lastT || now)); lastT = now;
   if (opened) {
-    const y = scrollY; goal = STOPS[stopFor(y)]; drive();
-    P = film.currentTime * FPS12; Pt = goal * FPS12; camV = Math.abs(P - Pprev); Pprev = P;
+    const y = scrollY;
+    if (mode === 'video') { goal = STOPS[stopFor(y)]; drive(); P = film.currentTime * FPS12; Pt = goal * FPS12; tryTouch(y); }
+    else {
+      Pt = scrubFrame(y); const diff = Pt - P; P = Math.abs(diff) > 90 ? Pt : P + diff * (1 - Math.exp(-dt / 110)); if (Math.abs(Pt - P) < .003) P = Pt;
+      if (Math.abs(diff) > .003) { dirty = true; decWant(false); }
+      if (dirty && render()) dirty = false;
+    }
+    camV = camV * .85 + Math.abs(P - Pprev) * .15; Pprev = P;
     if (y !== lastY && intro && lastY >= 0 && Math.abs(y - lastY) > 2) settleMusic();
     lastY = y; layers(y);
-    railUpdate(y, now); rigStep();
+    railUpdate(y, now);
   }
-  fx(); requestAnimationFrame(frameLoop);
+  rigStep(now); fx(); requestAnimationFrame(frameLoop);
 }
 
 /* captions, backdrop, seal, stacked sheets, foil — all from scroll position */
@@ -491,7 +560,7 @@ function layers(y) {
   setS(sealW, 'display', sa > .005 ? '' : 'none'); setS(tapHint, 'display', sa > .005 ? '' : 'none'); setS(bk, 'animationPlayState', bkA > .005 ? 'running' : 'paused'); setS(bk, 'visibility', bkA > .002 ? 'visible' : 'hidden');
   if (P < 5 && sealW.classList.contains('split')) resetSeal();
   sealW.style.pointerEvents = sa > .9 ? 'auto' : 'none';
-  petalsT = P > F_TW0 + 4 && P < F_TW1 - 2 ? 1 : 0;
+  petalsT = (P > F_TW0 + 4 && P < F_TW1 - 2) || (P > F_GUR + 4 && P < F_BOW - 3) ? 1 : 0;
   setS($('#scrollHint'), 'opacity', Math.abs(P - F_OPEN) < .5 && Math.abs(y - yOpen()) < 30 ? '1' : '0');
   if (!wasCut && P > F_BOW + .5) { wasCut = true; flash(); } if (P < F_BOW + .2) wasCut = false;
   // stacked stationery: a sheet sinks back as the next one slides over it
@@ -700,7 +769,7 @@ function resetSeal() { sealW.classList.remove('press', 'crack', 'split'); }
 function openCard() {
   if (opened) { if (P < 8) { sfx('card', .9, false); scrollTo({ top: yOpen(), behavior: 'smooth' }); } return; }
   if (op.dataset.go) return; op.dataset.go = 1;
-  initAudio(); if (ac && ac.state === 'suspended') ac.resume(); startMusic();
+  initAudio(); if (ac && ac.state === 'suspended') ac.resume(); startMusic(); askTilt();
   try { film.currentTime = 0; } catch (e) {} if (op.readyState < 2) op.load();
   sealW.classList.add('press'); if (navigator.vibrate) navigator.vibrate(12); setS(tapHint, 'opacity', '0');
   setTimeout(() => { sealW.classList.add('crack'); sfx('card', .42, false); if (navigator.vibrate) navigator.vibrate(10); }, 180);
@@ -714,7 +783,7 @@ function endOpening() {
   if (opened) return; opened = true;
   document.body.classList.remove('locked'); measure(); scrollTo(0, yOpen());
   P = Pt = Pprev = F_OPEN; lastY = scrollY; dirty = true; decWant(true); render();
-  film.pause();
+  film.pause(); setTimeout(framesStart, 1500);
   $('#chrome').classList.add('on'); window.sheetsReady = 1; chMeasure(); rail.classList.add('on'); if (!dustGo) { dustGo = true; play($('#c1')); }
   setTimeout(() => netPlan(P), 300);
 }
