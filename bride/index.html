@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toshi & Anhad · Anand Karaj</title>
 <meta name="theme-color" content="#140c07">
-<link rel="preload" as="image" href="a/poster.webp?v=25">
+<link rel="preload" as="image" href="a/poster.webp?v=26">
 <link rel="preload" as="image" href="a/seal.webp">
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cormorant-garamond-latin-300-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cinzel-latin-500-normal.woff2" crossorigin>
@@ -37,14 +37,14 @@ body{font-family:var(--d);color:var(--ivory);-webkit-font-smoothing:antialiased;
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=25) center/cover;filter:blur(30px) brightness(.3);z-index:0}
+#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=26) center/cover;filter:blur(30px) brightness(.3);z-index:0}
 #col{position:relative;width:var(--W);margin:0 auto;z-index:1;container-type:inline-size}
 .lab{font:500 2.4cqw/1.6 var(--l);letter-spacing:.26em;padding-left:.26em;text-transform:uppercase}
 .L{position:absolute;inset:0;width:100%;height:100%}
 .foil{background:var(--goldfoil);background-size:260% 100%;background-position:calc(var(--sh,0) * 100%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 .12cqw 0 rgba(255,255,255,.85)) drop-shadow(0 -.05cqw 0 rgba(70,40,10,.3))}
 
 /* the camera: one sticky layer behind the whole page */
-#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=25) center/cover;z-index:0}
+#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=26) center/cover;z-index:0}
 #cam canvas,#cam img.L,#cam video{position:absolute;inset:0;width:100%;height:100%}
 #cam img.L,#cam video{object-fit:cover}
 #hd{opacity:0}
@@ -270,7 +270,7 @@ a{color:inherit}
 <div id="backdrop"></div>
 <div id="col">
   <div id="cam">
-    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=25" poster="a/poster.webp?v=25" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="palmL"></div><canvas id="cv" class="L"></canvas>
+    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=26" poster="a/poster.webp?v=26" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="palmL"></div><canvas id="cv" class="L"></canvas>
     <img id="hd" class="L" alt=""></div>
     <img id="bk" class="L" src="a/bk.webp?v=9" alt="">
     <div id="seam"></div>
@@ -430,7 +430,7 @@ const pad = i => String(i).padStart(3, '0');
    The short intro (seal → curtains) is a streamed video.
    ========================================================= */
 const film = $('#film'), cam = $('#cam'), hd = $('#hd'), op = film, cv = $('#cv'), cx = cv.getContext('2d', { alpha: false });
-const FPS12 = 12, AV = '25';
+const FPS12 = 12, AV = '26';
 let P = 0, Pt = 0, Pprev = 0, camV = 0, dirty = false, mode = 'video';
 const hiFeed = () => {}, hdShow = () => {}, loadRange = () => {}, netPlan = () => {};
 let W = 0, H = 0, CS = 1;
@@ -453,8 +453,9 @@ function measure() {
 }
 const yOpen = () => zF0 + (zF1 - zF0) * OPEN_SHARE;
 /* moments the film holds on while the guest keeps scrolling: [frame, length in frame-units of scroll] */
-const HOLDS = [[142, 30], [222, 46]], HOLD_SUM = HOLDS.reduce((a, h) => a + h[1], 0), FILM_L = F_BOW - F_OPEN + HOLD_SUM;
-function filmAt(q) { let f = F_OPEN + q * FILM_L; for (const [fh, hl] of HOLDS) { if (f < fh) break; if (f <= fh + hl) return fh; f -= hl; } return Math.min(F_BOW, f); }
+/* slow zones instead of dead stops: [start frame, frames it spans, extra scroll] — the film keeps moving, just gently */
+const HOLDS = [[136, 12, 22], [204, 20, 34]], HOLD_SUM = HOLDS.reduce((a, h) => a + h[2], 0), FILM_L = F_BOW - F_OPEN + HOLD_SUM;
+function filmAt(q) { let f = F_OPEN + q * FILM_L; for (const [fh, sp, ex] of HOLDS) { if (f < fh) break; if (f <= fh + sp + ex) return fh + (f - fh) * sp / (sp + ex); f -= ex; } return Math.min(F_BOW, f); }
 function targetFrame(y) {
   if (y < yOpen()) return F_OPEN;
   if (y <= zF1) return filmAt(clamp((y - yOpen()) / (zF1 - yOpen())));
@@ -537,7 +538,7 @@ function rigStep(now) {
 const palmL = $('#palmL');
 /* her palms: a soft warm light gathers on the mehendi and the room dims a little while the camera is there */
 function nameStep() {
-  const a = sm(206, 218, P) * (1 - sm(222.5, 225.5, P));
+  const a = sm(214, 222, P) * (1 - sm(224, 226, P)) * .6;
   if (a < .01) { if (nameStep.v) { palmL.style.opacity = 0; nameStep.v = 0; } return; }
   const w = rig.offsetWidth, h = rig.offsetHeight, k = Math.max(w / 1080, h / 1920);
   const px = ((w - 1080 * k) / 2 + 545 * k) / w * 100, py = ((h - 1920 * k) / 2 + 880 * k) / h * 100;
@@ -663,7 +664,7 @@ CH.forEach((n, i) => { const d = document.createElement('button'); d.className =
   d.addEventListener('click', () => { if (opened && chY.length) { scrollTo({ top: chY[i], behavior: 'smooth' }); if (navigator.vibrate) navigator.vibrate(6); } }); rail.appendChild(d); });
 const dms = [...rail.querySelectorAll('.dm')], rl = rail.querySelector('.rl'), rdot = rail.querySelector('.dot'), rfill = rail.querySelector('.fill');
 function chMeasure() {
-  const yAt = f => yOpen() + (f - F_OPEN + HOLDS.reduce((a, h) => a + (h[0] < f ? h[1] : 0), 0)) / FILM_L * (zF1 - yOpen());
+  const yAt = f => yOpen() + (f - F_OPEN + HOLDS.reduce((a, h) => a + (h[0] < f ? h[2] * Math.min(1, (f - h[0]) / h[1]) : 0), 0)) / FILM_L * (zF1 - yOpen());
   chY = [yOpen(), yAt(F_POV), ...sheets.map((sh, i) => suiteTop + sh.offsetTop - (vh / 2 - sh.offsetHeight / 2 + i * .013 * vh) + 2)];
 }
 function railUpdate(y, now) {
