@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toshi & Anhad · Anand Karaj</title>
 <meta name="theme-color" content="#140c07">
-<link rel="preload" as="image" href="a/poster.webp?v=31">
+<link rel="preload" as="image" href="a/poster.webp?v=32">
 <link rel="preload" as="image" href="a/seal.webp">
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cormorant-garamond-latin-300-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cinzel-latin-500-normal.woff2" crossorigin>
@@ -37,14 +37,14 @@ body{font-family:var(--d);color:var(--ivory);-webkit-font-smoothing:antialiased;
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=31) center/cover;filter:blur(30px) brightness(.3);z-index:0}
+#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=32) center/cover;filter:blur(30px) brightness(.3);z-index:0}
 #col{position:relative;width:var(--W);margin:0 auto;z-index:1;container-type:inline-size}
 .lab{font:500 2.4cqw/1.6 var(--l);letter-spacing:.26em;padding-left:.26em;text-transform:uppercase}
 .L{position:absolute;inset:0;width:100%;height:100%}
 .foil{background:var(--goldfoil);background-size:260% 100%;background-position:calc(var(--sh,0) * 100%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 .12cqw 0 rgba(255,255,255,.85)) drop-shadow(0 -.05cqw 0 rgba(70,40,10,.3))}
 
 /* the camera: one sticky layer behind the whole page */
-#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=31) center/cover;z-index:0}
+#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=32) center/cover;z-index:0}
 #cam canvas,#cam img.L,#cam video{position:absolute;inset:0;width:100%;height:100%}
 #cam img.L,#cam video{object-fit:cover}
 #hd{opacity:0}
@@ -53,6 +53,7 @@ a{color:inherit}
 @keyframes bkd{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.17) translate3d(0,-1.6%,0)}}
 #film{object-fit:cover;background:#140c07}
 #cv{opacity:0;transition:opacity .35s}
+#g3{opacity:0;transition:opacity .35s;pointer-events:none}
 #palmL{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 34% 22% at var(--px,55%) var(--py,50%),rgba(255,228,175,.16) 0%,rgba(255,214,150,.06) 48%,rgba(255,214,150,0) 72%),radial-gradient(ellipse 62% 48% at var(--px,55%) var(--py,50%),rgba(0,0,0,0) 40%,rgba(18,6,2,.6) 100%)}
 #veil{background:rgba(18,8,4,1);opacity:0;pointer-events:none}
 #bloom{background:radial-gradient(ellipse at 50% 55%,rgba(255,236,196,.95),rgba(255,214,150,.5) 40%,rgba(255,200,130,0) 75%);opacity:0;transition:opacity .3s;pointer-events:none}
@@ -138,7 +139,7 @@ a{color:inherit}
 #rail .dm.now:before{transform:rotate(45deg) scale(1.25);background:#fff0c4;box-shadow:0 0 8px 2px rgba(255,214,140,.8)}
 #rail .rl{position:absolute;right:13px;top:0;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;padding:14px 0;font:600 9.5px/1 var(--l);letter-spacing:.26em;text-transform:uppercase;color:#fbefd6;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4);opacity:0;transition:opacity .5s,transform .5s var(--ease)}
 #rail .rl.show{opacity:1}
-#filmZone{height:860vh}
+#filmZone{height:880vh}
 
 /* ── the stationery suite: cotton-paper cards that stack as you scroll ── */
 #suite{position:relative;z-index:1;padding-top:0}
@@ -270,7 +271,7 @@ a{color:inherit}
 <div id="backdrop"></div>
 <div id="col">
   <div id="cam">
-    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=31" poster="a/poster.webp?v=31" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="palmL"></div><canvas id="cv" class="L"></canvas>
+    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=32" poster="a/poster.webp?v=32" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><canvas id="g3" class="L"></canvas><div id="palmL"></div>
     <img id="hd" class="L" alt=""></div>
     <img id="bk" class="L" src="a/bk.webp?v=9" alt="">
     <div id="seam"></div>
@@ -417,10 +418,10 @@ const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 
    LO (720px) for the whole film, always ready, smooth while moving;
    HI (1080px AVIF) streamed around the camera, takes over as it slows.
    ========================================================= */
-const J_N = 446, F_OPEN = 61, F_BOW = 385.5, F_DUSK0 = 386, F_END = 445, F_GUR = 330, OPEN_SHARE = .1;
+const J_N = 457, F_OPEN = 61, F_BOW = 396.5, F_DUSK0 = 397, F_END = 456, F_GUR = 341, OPEN_SHARE = .1;
 /* one continuous shot: veil curtains part 0–60 · drift to her 60–67 · mother's chunni over her eyes 67–117 · twirl 117–178 · Ganesh 178–273 · mother's palla 273–333 · the palla leads to him 333–358 · walking to the Gurdwara together 358–414 · Gurdwara at sunset 415–474 */
-const F_TW0 = 67, F_TW1 = 120, F_POV = 120, F_PAL = 244, F_MID = 90;
-const NF = 446, CUT_AT = 385, T_OPEN = 5.08;
+const F_TW0 = 67, F_TW1 = 120, F_POV = 120, F_PAL = 255, F_MID = 90;
+const NF = 457, CUT_AT = 396, T_OPEN = 5.08;
 const pad = i => String(i).padStart(3, '0');
 /* =========================================================
    FILM — the scroll drives the film frame by frame, like the groom
@@ -430,7 +431,7 @@ const pad = i => String(i).padStart(3, '0');
    The short intro (seal → curtains) is a streamed video.
    ========================================================= */
 const film = $('#film'), cam = $('#cam'), hd = $('#hd'), op = film, cv = $('#cv'), cx = cv.getContext('2d', { alpha: false });
-const FPS12 = 12, AV = '31';
+const FPS12 = 12, AV = '32';
 let P = 0, Pt = 0, Pprev = 0, camV = 0, dirty = false, mode = 'video';
 const hiFeed = () => {}, hdShow = () => {}, loadRange = () => {}, netPlan = () => {};
 let W = 0, H = 0, CS = 1;
@@ -506,6 +507,7 @@ function cover(im, a) { const iw = im.width || im.naturalWidth, ih = im.height |
 const bm = i => { const b = FM[i]; return b && b !== 1 ? b : null; };
 function near(i) { for (let k = 1; k < 10; k++) { const a = bm(i - k) || bm(i + k); if (a) return a; } return null; }
 function render() {
+  cvFresh = true;
   const i0 = Math.min(NF - 1, Math.floor(P)), a = P - i0, cut = i0 === CUT_AT;
   const A = bm(i0), B = a > .015 && !cut ? bm(i0 + 1) : null;
   if (!A) { const n = near(i0); if (n) cover(n, 1); return false; }
@@ -513,6 +515,55 @@ function render() {
   if (hdB && hdA > 0 && Math.abs(P - hdI) < .03) cover(hdB, hdA);
   return !(a > .015 && !cut && !B);
 }
+/* ---- depth: every frame carries a depth map, so near and far drift apart as the phone tilts and the page scrolls ---- */
+let cvFresh = false, g3On = false;
+const D3 = (() => {
+  const c = $('#g3'); let gl = null;
+  try { gl = c.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false }); } catch (e) {}
+  if (!gl) return null;
+  const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const fs = 'precision mediump float;varying vec2 v;uniform sampler2D C,Dm;uniform vec2 off,dO,dS,res;uniform float has,ov;' +
+    'float dep(vec2 u){vec2 q=(u*res-dO)/dS;return texture2D(Dm,clamp(q,0.,1.)).r;}' +
+    'void main(){vec2 u=.5+(v-.5)/ov;float d=has>.5?dep(u):.42;vec2 w=u-(d-.42)*off;' +
+    'float d2=has>.5?dep(w):.42;w=u-(mix(d,d2,.5)-.42)*off;gl_FragColor=vec4(texture2D(C,clamp(w,0.,1.)).rgb,1.);}';
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n), uOff = U('off'), uDO = U('dO'), uDS = U('dS'), uRes = U('res'), uHas = U('has'), uOv = U('ov');
+  const tex = unit => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+  tex(0); tex(1); gl.uniform1i(U('C'), 0); gl.uniform1i(U('Dm'), 1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  const dep = new Map(), req = new Set(); let curB = null, colorOk = false, sx = 0, sy = 0, vS = 0, lP = -1;
+  function getD(i) {
+    if (i < 0 || i >= NF) return null; const b = dep.get(i); if (b) return b;
+    if (!req.has(i)) { req.add(i); fetch(`a/d/${pad(i)}.webp?v=${AV}`).then(r => r.ok ? r.blob() : Promise.reject()).then(toBmp).then(b => {
+      dep.set(i, b); if (dep.size > 48) for (const k of [...dep.keys()]) { if (Math.abs(k - P) > 20) { const o = dep.get(k); if (o.close && o !== curB) o.close(); dep.delete(k); req.delete(k); } if (dep.size <= 36) break; }
+    }).catch(() => req.delete(i)); }
+    return null;
+  }
+  function draw(now) {
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; gl.viewport(0, 0, W, H); }
+    const i = Math.round(P); for (let k = 1; k <= 4; k++) { getD(i + k); getD(i - k); }
+    let b = getD(i); for (let k = 1; !b && k < 8; k++) b = dep.get(i - k) || dep.get(i + k);
+    if (b && b !== curB) { gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, b); curB = b; }
+    if (cvFresh) { gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, cv); cvFresh = false; colorOk = true; }
+    if (!colorOk) return false;
+    /* the rig: phone tilt + a slow orbit + a little lean in the direction of the scroll */
+    vS += (clamp((lP < 0 ? 0 : P - lP) * 2.2, -1, 1) - vS) * .08; lP = P;
+    const tx = tiltX + .55 * Math.sin(now / 3300) + .35 * vS, ty = tiltY * .8 + .35 * Math.sin(now / 4300 + 1.3) - .5 * vS;
+    sx += (tx - sx) * .12; sy += (ty - sy) * .12;
+    const s = Math.max(W / 1080, H / 1920), amp = .013;
+    gl.uniform2f(uOff, sx * amp, -sy * amp * W / H); gl.uniform2f(uRes, W, H);
+    gl.uniform2f(uDO, (W - 1080 * s) / 2, (H - 1920 * s) / 2); gl.uniform2f(uDS, 1080 * s, 1920 * s);
+    gl.uniform1f(uHas, curB ? 1 : 0); gl.uniform1f(uOv, 1.022);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return true;
+  }
+  return { draw };
+})();
 /* after the intro, hand over from the video to the frames as soon as the opening frame is ready */
 function tryTouch() {
   if (mode !== 'video') return; P = Pt = Pprev = F_OPEN; decWant(true);
@@ -538,7 +589,7 @@ function rigStep(now) {
 const palmL = $('#palmL');
 /* her palms: a soft warm light gathers on the mehendi and the room dims a little while the camera is there */
 function nameStep() {
-  const a = sm(196, 204, P) * (1 - sm(238, 244, P)) * .6;
+  const a = sm(196, 204, P) * (1 - sm(243, 249, P)) * .6;
   if (a < .01) { if (nameStep.v) { palmL.style.opacity = 0; nameStep.v = 0; } return; }
   const w = rig.offsetWidth, h = rig.offsetHeight, k = Math.max(w / 1080, h / 1920);
   const px = ((w - 1080 * k) / 2 + 545 * k) / w * 100, py = ((h - 1920 * k) / 2 + 880 * k) / h * 100;
@@ -566,6 +617,7 @@ function frameLoop(now) {
     lastY = y; layers(y);
     railUpdate(y, now);
   }
+  if (D3 && mode === 'touch' && D3.draw(now) && !g3On) { g3On = true; $('#g3').style.opacity = 1; }
   rigStep(now); fx(); requestAnimationFrame(frameLoop);
 }
 
