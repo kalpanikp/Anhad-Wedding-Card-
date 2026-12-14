@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toshi & Anhad · Anand Karaj</title>
 <meta name="theme-color" content="#140c07">
-<link rel="preload" as="image" href="a/poster.webp?v=12">
+<link rel="preload" as="image" href="a/poster.webp?v=13">
 <link rel="preload" as="image" href="a/seal.webp">
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cormorant-garamond-latin-300-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cinzel-latin-500-normal.woff2" crossorigin>
@@ -37,14 +37,14 @@ body{font-family:var(--d);color:var(--ivory);-webkit-font-smoothing:antialiased;
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=12) center/cover;filter:blur(30px) brightness(.3);z-index:0}
+#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=13) center/cover;filter:blur(30px) brightness(.3);z-index:0}
 #col{position:relative;width:var(--W);margin:0 auto;z-index:1;container-type:inline-size}
 .lab{font:500 2.4cqw/1.6 var(--l);letter-spacing:.26em;padding-left:.26em;text-transform:uppercase}
 .L{position:absolute;inset:0;width:100%;height:100%}
 .foil{background:var(--goldfoil);background-size:260% 100%;background-position:calc(var(--sh,0) * 100%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 .12cqw 0 rgba(255,255,255,.85)) drop-shadow(0 -.05cqw 0 rgba(70,40,10,.3))}
 
 /* the camera: one sticky layer behind the whole page */
-#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=12) center/cover;z-index:0}
+#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=13) center/cover;z-index:0}
 #cam canvas,#cam img.L,#cam video{position:absolute;inset:0;width:100%;height:100%}
 #cam img.L,#cam video{object-fit:cover}
 #hd{opacity:0}
@@ -133,7 +133,7 @@ a{color:inherit}
 #rail .dm.now:before{transform:rotate(45deg) scale(1.25);background:#fff0c4;box-shadow:0 0 8px 2px rgba(255,214,140,.8)}
 #rail .rl{position:absolute;right:13px;top:0;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;padding:14px 0;font:600 9.5px/1 var(--l);letter-spacing:.26em;text-transform:uppercase;color:#fbefd6;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4);opacity:0;transition:opacity .5s,transform .5s var(--ease)}
 #rail .rl.show{opacity:1}
-#filmZone{height:600vh}
+#filmZone{height:820vh}
 
 /* ── the stationery suite: cotton-paper cards that stack as you scroll ── */
 #suite{position:relative;z-index:1;padding-top:0}
@@ -264,7 +264,7 @@ a{color:inherit}
 <div id="backdrop"></div>
 <div id="col">
   <div id="cam">
-    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=12" poster="a/poster.webp?v=12" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><canvas id="cv" class="L"></canvas>
+    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=13" poster="a/poster.webp?v=13" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><canvas id="cv" class="L"></canvas>
     <img id="hd" class="L" alt=""></div>
     <img id="bk" class="L" src="a/bk.webp?v=9" alt="">
     <div id="seam"></div>
@@ -413,21 +413,20 @@ const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 
    LO (540px) for the whole film, always ready, smooth while moving;
    HI (1080px AVIF) streamed around the camera, takes over as it slows.
    ========================================================= */
-const J_N = 570, F_OPEN = 61, F_BOW = 509.5, F_DUSK0 = 510, F_END = 569, F_GUR = 454, OPEN_SHARE = .12;
+const J_N = 554, F_OPEN = 61, F_BOW = 493.5, F_DUSK0 = 494, F_END = 553, F_GUR = 438, OPEN_SHARE = .1;
 /* one continuous shot: veil curtains part 0–60 · drift to her 60–67 · mother's chunni over her eyes 67–117 · twirl 117–178 · Ganesh 178–273 · mother's palla 273–333 · the palla leads to him 333–358 · walking to the Gurdwara together 358–414 · Gurdwara at sunset 415–474 */
 const F_TW0 = 121, F_TW1 = 178, F_POV = 178, F_PAL = 273, F_MID = 90;
-const STOPS = [5.08, 9.75, 14.83, 19.92, 29.25, 35.70, 42.46, 47.45], NF = 570, CUT_AT = 509;
+const NF = 554, CUT_AT = 493, T_OPEN = 5.08;
 const pad = i => String(i).padStart(3, '0');
 /* =========================================================
-   FILM — two modes.
-   1) VIDEO (instant, any phone): one streamed video; a small scroll
-      plays the next chapter, which rests on its last frame.
-   2) TOUCH (once the light frames have arrived in the background):
-      the scroll drives the film frame by frame, gliding, like the
-      groom invite. The switch happens on a matching frame, unseen.
+   FILM — the scroll drives the film frame by frame, like the groom
+   invite. Light frames start streaming the moment the page opens
+   (behind the seal and the intro); the camera glides, and never runs
+   past the frames that have arrived, so it slows rather than jumps.
+   The short intro (seal → curtains) is a streamed video.
    ========================================================= */
 const film = $('#film'), cam = $('#cam'), hd = $('#hd'), op = film, cv = $('#cv'), cx = cv.getContext('2d', { alpha: false });
-const NCH = STOPS.length - 2, FPS12 = 12, AV = '12';
+const FPS12 = 12, AV = '13';
 let P = 0, Pt = 0, Pprev = 0, camV = 0, dirty = false, mode = 'video';
 const hiFeed = () => {}, hdShow = () => {}, loadRange = () => {}, netPlan = () => {};
 let W = 0, H = 0, CS = 1;
@@ -449,28 +448,31 @@ function measure() {
   if (typeof chMeasure === 'function' && window.sheetsReady) chMeasure();
 }
 const yOpen = () => zF0 + (zF1 - zF0) * OPEN_SHARE;
-const uOf = y => clamp((y - yOpen()) / (zF1 - yOpen())) * NCH;
-function stopFor(y) { if (y <= zF1) return Math.min(NCH, Math.max(0, Math.floor(uOf(y) + .8))); return y < zC0 ? NCH : NCH + 1; }
-const yStop = k => yOpen() + k / NCH * (zF1 - yOpen());
-/* touch mode: chapter k unrolls while u goes from k-.8 to k-.1, then rests (same trigger points as video mode) */
-function scrubFrame(y) {
-  if (y > zF1) { if (y < zC0) return STOPS[NCH] * FPS12; return (STOPS[NCH] + (STOPS[NCH + 1] - STOPS[NCH]) * clamp((y - zC0) / (zC1 - zC0))) * FPS12; }
-  const u = uOf(y), k = Math.min(NCH, Math.max(0, Math.floor(u + .8))); if (!k) return STOPS[0] * FPS12;
-  const f = clamp((u - (k - .8)) / .7); return (STOPS[k - 1] + (STOPS[k] - STOPS[k - 1]) * f) * FPS12;
+function targetFrame(y) {
+  if (y < yOpen()) return F_OPEN;
+  if (y <= zF1) return F_OPEN + (F_BOW - F_OPEN) * clamp((y - yOpen()) / (zF1 - yOpen()));
+  if (y < zC0) return F_BOW;
+  return F_DUSK0 + (F_END - F_DUSK0) * clamp((y - zC0) / (zC1 - zC0));
 }
-const targetFrame = y => mode === 'touch' ? scrubFrame(y) : STOPS[stopFor(y)] * FPS12;
+const yStop = k => yOpen() + k * (zF1 - yOpen());
 
-/* ---- light frames for touch mode: streamed after the intro, decoded off the main thread near the camera ---- */
-const FB = new Array(NF), FM = new Array(NF), FP = new Set(); let netQ = [], netFl = 0, nLoaded = 0, framesReady = false;
+/* ---- frames: stream nearest-first from the opening rest; decode a ring around the camera off the main thread ---- */
+const FB = new Array(NF), FM = new Array(NF), FP = new Set(); let netQ = [], netFl = 0, nLoaded = 0;
 const fsrc = i => `a/s/${pad(i)}.webp?v=${AV}`;
 function netPump() {
-  while (netFl < 4 && netQ.length) {
+  const bf = film.buffered, introIn = opened || (bf.length && bf.end(bf.length - 1) >= T_OPEN - .05);
+  if (!introIn) { clearTimeout(netPump.t); netPump.t = setTimeout(netPump, 400); }
+  while (netFl < (introIn ? 5 : 1) && netQ.length) {
     const i = netQ.shift(); if (FB[i] || FP.has(i)) continue; FP.add(i); netFl++;
-    fetch(fsrc(i)).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { FB[i] = b; nLoaded++; if (nLoaded >= NF) framesReady = true; })
-      .catch(() => { setTimeout(() => { netQ.push(i); netPump(); }, 2000); }).finally(() => { FP.delete(i); netFl--; netPump(); });
+    fetch(fsrc(i)).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { FB[i] = b; nLoaded++; if (Math.abs(i - P) < 30) decWant(true); })
+      .catch(() => { setTimeout(() => { netQ.unshift(i); netPump(); }, 1500); }).finally(() => { FP.delete(i); netFl--; netPump(); });
   }
 }
-function framesStart() { if (framesStart.on) return; const bf = film.buffered, end = bf.length ? bf.end(bf.length - 1) : 0; if (!film.duration || end < film.duration - .6) { setTimeout(framesStart, 1500); return; } framesStart.on = 1; const c = Math.round(P), o = []; for (let i = c; i < NF; i++) o.push(i); for (let i = c - 1; i >= 0; i--) o.push(i); netQ = o; netPump(); }
+function netPlan2(c) { c = Math.max(0, Math.round(c)); const o = []; for (let i = c; i < NF; i++) o.push(i); for (let i = c - 1; i >= 0; i--) o.push(i); netQ = o.filter(i => !FB[i] && !FP.has(i)); netPump(); }
+let lastPlan = -99;
+/* furthest frame the camera may reach: the run of downloaded frames ahead of it */
+function frontier(from) { let i = Math.max(0, Math.floor(from)); while (i < NF - 1 && FB[i + 1]) i++; return i; }
+function backstop(from) { let i = Math.min(NF - 1, Math.ceil(from)); while (i > 0 && FB[i - 1]) i--; return i; }
 const RB = 10, RF = 24; let decFl = 0, decC = -1;
 const toBmp = b => window.createImageBitmap ? createImageBitmap(b) : new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(b); });
 function decWant(force) {
@@ -492,22 +494,11 @@ function render() {
   if (!A) { const n = near(i0); if (n) cover(n, 1); return false; }
   cover(A, 1); if (B) cover(B, a); return !(a > .015 && !cut && !B);
 }
-/* switch to touch mode on a frame where both modes show the same picture */
-function tryTouch(y) {
-  if (mode !== 'video' || !framesReady || !film.paused || seeking) return;
-  const f = film.currentTime * FPS12; if (Math.abs(scrubFrame(y) - f) > 1.2) return;
-  P = Pt = Pprev = f; decWant(true);
-  if (!bm(Math.floor(P))) return;
-  mode = 'touch'; render(); cv.style.opacity = 1; dirty = true;
-}
-
-/* ---- video mode ---- */
-let goal = STOPS[0], seeking = false;
-function drive() {
-  const t = film.currentTime;
-  if (goal < t - .08) { if (!seeking) { film.pause(); seeking = true; film.currentTime = goal; film.addEventListener('seeked', () => { seeking = false; }, { once: true }); } return; }
-  if (goal > t + .03) { const gap = goal - t, r = gap > 10 ? 3 : gap > 6 ? 2 : 1; if (film.playbackRate !== r) film.playbackRate = r; if (film.paused && !seeking) film.play().catch(() => {}); }
-  else if (!film.paused) film.pause();
+/* after the intro, hand over from the video to the frames as soon as the opening frame is ready */
+function tryTouch() {
+  if (mode !== 'video') return; P = Pt = Pprev = F_OPEN; decWant(true);
+  if (!bm(Math.round(F_OPEN))) return;
+  mode = 'touch'; dirty = true; render(); cv.style.opacity = 1;
 }
 
 /* ---- the lens: slow push-in, a soft breath, and the phone's tilt as depth ---- */
@@ -520,7 +511,7 @@ function askTilt() {
 }
 function rigStep(now) {
   tiltX += (tgX - tiltX) * .06; tiltY += (tgY - tiltY) * .06;
-  const z = 1.05 + .03 * clamp((P - STOPS[0] * FPS12) / ((STOPS[NCH] - STOPS[0]) * FPS12)) + .006 * Math.sin(now / 2600);
+  const z = 1.05 + .03 * clamp((P - F_OPEN) / (F_BOW - F_OPEN)) + .006 * Math.sin(now / 2600);
   const tf = `translate3d(${(-tiltX * 1.8).toFixed(2)}%,${(-tiltY * 1.3).toFixed(2)}%,0) scale(${z.toFixed(4)})`;
   if (tf !== rigStep.l) { rigStep.l = tf; rig.style.transform = tf; }
 }
@@ -529,9 +520,11 @@ function frameLoop(now) {
   const dt = Math.min(48, now - (lastT || now)); lastT = now;
   if (opened) {
     const y = scrollY;
-    if (mode === 'video') { goal = STOPS[stopFor(y)]; drive(); P = film.currentTime * FPS12; Pt = goal * FPS12; tryTouch(y); }
+    if (mode === 'video') tryTouch();
     else {
-      Pt = scrubFrame(y); const diff = Pt - P; P = Math.abs(diff) > 90 ? Pt : P + diff * (1 - Math.exp(-dt / 110)); if (Math.abs(Pt - P) < .003) P = Pt;
+      let want = targetFrame(y); const c = Math.round(want); if (Math.abs(c - lastPlan) >= 20) { lastPlan = c; netPlan2(c); }
+      want = want >= P ? Math.min(want, frontier(P)) : Math.max(want, backstop(P));
+      Pt = want; const diff = Pt - P; P = Math.abs(diff) > 90 ? Pt : P + diff * (1 - Math.exp(-dt / 120)); if (Math.abs(Pt - P) < .003) P = Pt;
       if (Math.abs(diff) > .003) { dirty = true; decWant(false); }
       if (dirty && render()) dirty = false;
     }
@@ -636,7 +629,7 @@ CH.forEach((n, i) => { const d = document.createElement('button'); d.className =
   d.addEventListener('click', () => { if (opened && chY.length) { scrollTo({ top: chY[i], behavior: 'smooth' }); if (navigator.vibrate) navigator.vibrate(6); } }); rail.appendChild(d); });
 const dms = [...rail.querySelectorAll('.dm')], rl = rail.querySelector('.rl'), rdot = rail.querySelector('.dot'), rfill = rail.querySelector('.fill');
 function chMeasure() {
-  const yAt = f => yStop(Math.max(0, STOPS.findIndex(s => Math.abs(s * 12 - f) < 2)));
+  const yAt = f => yOpen() + (f - F_OPEN) / (F_BOW - F_OPEN) * (zF1 - yOpen());
   chY = [yOpen(), yAt(F_POV), ...sheets.map((sh, i) => suiteTop + sh.offsetTop - (vh / 2 - sh.offsetHeight / 2 + i * .013 * vh) + 2)];
 }
 function railUpdate(y, now) {
@@ -777,13 +770,13 @@ function openCard() {
   setTimeout(() => { const go = () => op.play().catch(() => {}); if (op.readyState >= 3) go(); else op.addEventListener('canplay', go, { once: true }); }, 820);
 }
 let dustGo = false;
-op.addEventListener('timeupdate', () => { if (opened) return; if (!dustGo && op.currentTime > 3.0) { dustGo = true; play($('#c1')); } if (op.currentTime >= STOPS[0] - .06) endOpening(); });
+op.addEventListener('timeupdate', () => { if (opened) return; if (!dustGo && op.currentTime > 3.0) { dustGo = true; play($('#c1')); } if (op.currentTime >= T_OPEN - .06) endOpening(); });
 op.addEventListener('ended', endOpening);
 function endOpening() {
   if (opened) return; opened = true;
   document.body.classList.remove('locked'); measure(); scrollTo(0, yOpen());
   P = Pt = Pprev = F_OPEN; lastY = scrollY; dirty = true; decWant(true); render();
-  film.pause(); setTimeout(framesStart, 1500);
+  film.pause();
   $('#chrome').classList.add('on'); window.sheetsReady = 1; chMeasure(); rail.classList.add('on'); if (!dustGo) { dustGo = true; play($('#c1')); }
   setTimeout(() => netPlan(P), 300);
 }
@@ -791,7 +784,7 @@ $('#seal').addEventListener('click', openCard);
 
 addEventListener('resize', () => { size(); if (opened) measure(); });
 size(); measure(); requestAnimationFrame(frameLoop);
-addEventListener('load', () => loadRange(F_OPEN, F_OPEN + 30));
+addEventListener('load', () => netPlan2(F_OPEN));
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 scrollTo(0, 0);
 </script>
