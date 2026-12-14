@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toshi & Anhad · Anand Karaj</title>
 <meta name="theme-color" content="#140c07">
-<link rel="preload" as="image" href="a/poster.webp?v=13">
+<link rel="preload" as="image" href="a/poster.webp?v=22">
 <link rel="preload" as="image" href="a/seal.webp">
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cormorant-garamond-latin-300-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cinzel-latin-500-normal.woff2" crossorigin>
@@ -37,14 +37,14 @@ body{font-family:var(--d);color:var(--ivory);-webkit-font-smoothing:antialiased;
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=13) center/cover;filter:blur(30px) brightness(.3);z-index:0}
+#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=22) center/cover;filter:blur(30px) brightness(.3);z-index:0}
 #col{position:relative;width:var(--W);margin:0 auto;z-index:1;container-type:inline-size}
 .lab{font:500 2.4cqw/1.6 var(--l);letter-spacing:.26em;padding-left:.26em;text-transform:uppercase}
 .L{position:absolute;inset:0;width:100%;height:100%}
 .foil{background:var(--goldfoil);background-size:260% 100%;background-position:calc(var(--sh,0) * 100%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 .12cqw 0 rgba(255,255,255,.85)) drop-shadow(0 -.05cqw 0 rgba(70,40,10,.3))}
 
 /* the camera: one sticky layer behind the whole page */
-#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=13) center/cover;z-index:0}
+#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=22) center/cover;z-index:0}
 #cam canvas,#cam img.L,#cam video{position:absolute;inset:0;width:100%;height:100%}
 #cam img.L,#cam video{object-fit:cover}
 #hd{opacity:0}
@@ -138,7 +138,7 @@ a{color:inherit}
 #rail .dm.now:before{transform:rotate(45deg) scale(1.25);background:#fff0c4;box-shadow:0 0 8px 2px rgba(255,214,140,.8)}
 #rail .rl{position:absolute;right:13px;top:0;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;padding:14px 0;font:600 9.5px/1 var(--l);letter-spacing:.26em;text-transform:uppercase;color:#fbefd6;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4);opacity:0;transition:opacity .5s,transform .5s var(--ease)}
 #rail .rl.show{opacity:1}
-#filmZone{height:900vh}
+#filmZone{height:780vh}
 
 /* ── the stationery suite: cotton-paper cards that stack as you scroll ── */
 #suite{position:relative;z-index:1;padding-top:0}
@@ -173,6 +173,7 @@ a{color:inherit}
 .f-bless{font:italic 400 3.48cqw/1.25 var(--d);color:#6a3a22;margin-top:1.3cqw}
 .f-par{font:500 3.7cqw/1.38 var(--d);color:#4a2416}
 .f-lab{color:var(--gold);line-height:1.7}
+.f-of{margin-top:.6cqw;line-height:1.4}
 .f-ak{display:flex;align-items:center;gap:2.39cqw;font:italic 400 6.74cqw/1.1 var(--d);margin:.4cqw 0}
 .f-ak span{filter:drop-shadow(0 .1cqw 0 rgba(255,255,255,.9))}
 .f-ak:before,.f-ak:after{content:"";width:5.43cqw;height:1px;background:#b48a3e}
@@ -269,7 +270,7 @@ a{color:inherit}
 <div id="backdrop"></div>
 <div id="col">
   <div id="cam">
-    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=15" poster="a/poster.webp?v=13" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="palmL"></div><canvas id="cv" class="L"></canvas>
+    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=22" poster="a/poster.webp?v=22" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="palmL"></div><canvas id="cv" class="L"></canvas>
     <img id="hd" class="L" alt=""></div>
     <img id="bk" class="L" src="a/bk.webp?v=9" alt="">
     <div id="seam"></div>
@@ -296,18 +297,16 @@ a{color:inherit}
     <div class="sheet" id="sh1" style="--i:0;--r:-.6deg">
       <div class="pp"><div id="cardWrap"><div id="card">
         <div class="face front"><div class="inner">
-          <div class="f-bless">With the blessings of Shree Ganesh</div>
-          <div class="gapM"></div>
-          <div class="f-par" id="hosts"></div>
-          <div class="lab f-lab" style="margin-top:1.8cqw">invite you to the</div>
+          <div class="f-bless">With the blessings of Maharaj Ji,</div>
+          <div class="lab f-lab" style="margin-top:1.4cqw">we invite you to the</div>
           <div class="f-ak"><span class="foil">Anand Karaj</span></div>
-          <div class="lab f-lab">of their daughter</div>
-          <div class="gapS"></div>
+          <div class="lab f-lab">of</div>
           <div class="f-name bN">Toshi</div>
+          <div class="lab f-lab f-of">daughter of</div>
+          <div class="f-par" id="hosts"></div>
           <div class="f-with">with</div>
           <div class="f-name gN">Anhad</div>
-          <div class="gapS"></div>
-          <div class="lab f-lab">son of</div>
+          <div class="lab f-lab f-of">son of</div>
           <div class="f-par" id="bpar"></div>
         </div></div>
       </div></div></div>
@@ -368,7 +367,7 @@ a{color:inherit}
   <div id="closeZone">
     <div id="fin">
       <div class="fx"><div class="lab kick">The Anand Karaj of</div><div class="nm"><span class="bN">Toshi</span><i>&amp;</i><span class="gN">Anhad</span></div><div class="dt" id="finDate"></div></div>
-      <div class="fx d2"><div class="s">With the blessings of Shree Ganesh</div><div class="s">With love, the Darode family</div></div>
+      <div class="fx d2"><div class="s">With the blessings of Maharaj Ji</div><div class="s">With love, the Darode family</div></div>
     </div>
   </div>
 </div>
@@ -418,10 +417,10 @@ const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 
    LO (540px) for the whole film, always ready, smooth while moving;
    HI (1080px AVIF) streamed around the camera, takes over as it slows.
    ========================================================= */
-const J_N = 554, F_OPEN = 61, F_BOW = 493.5, F_DUSK0 = 494, F_END = 553, F_GUR = 438, OPEN_SHARE = .1;
+const J_N = 443, F_OPEN = 61, F_BOW = 382.5, F_DUSK0 = 383, F_END = 442, F_GUR = 327, OPEN_SHARE = .1;
 /* one continuous shot: veil curtains part 0–60 · drift to her 60–67 · mother's chunni over her eyes 67–117 · twirl 117–178 · Ganesh 178–273 · mother's palla 273–333 · the palla leads to him 333–358 · walking to the Gurdwara together 358–414 · Gurdwara at sunset 415–474 */
-const F_TW0 = 121, F_TW1 = 178, F_POV = 178, F_PAL = 273, F_MID = 90;
-const NF = 554, CUT_AT = 493, T_OPEN = 5.08;
+const F_TW0 = 67, F_TW1 = 128, F_POV = 128, F_PAL = 241, F_MID = 90;
+const NF = 443, CUT_AT = 382, T_OPEN = 5.08;
 const pad = i => String(i).padStart(3, '0');
 /* =========================================================
    FILM — the scroll drives the film frame by frame, like the groom
@@ -431,7 +430,7 @@ const pad = i => String(i).padStart(3, '0');
    The short intro (seal → curtains) is a streamed video.
    ========================================================= */
 const film = $('#film'), cam = $('#cam'), hd = $('#hd'), op = film, cv = $('#cv'), cx = cv.getContext('2d', { alpha: false });
-const FPS12 = 12, AV = '15';
+const FPS12 = 12, AV = '22';
 let P = 0, Pt = 0, Pprev = 0, camV = 0, dirty = false, mode = 'video';
 const hiFeed = () => {}, hdShow = () => {}, loadRange = () => {}, netPlan = () => {};
 let W = 0, H = 0, CS = 1;
@@ -454,7 +453,7 @@ function measure() {
 }
 const yOpen = () => zF0 + (zF1 - zF0) * OPEN_SHARE;
 /* moments the film holds on while the guest keeps scrolling: [frame, length in frame-units of scroll] */
-const HOLDS = [[350, 46]], HOLD_SUM = HOLDS.reduce((a, h) => a + h[1], 0), FILM_L = F_BOW - F_OPEN + HOLD_SUM;
+const HOLDS = [[212, 14], [239, 46]], HOLD_SUM = HOLDS.reduce((a, h) => a + h[1], 0), FILM_L = F_BOW - F_OPEN + HOLD_SUM;
 function filmAt(q) { let f = F_OPEN + q * FILM_L; for (const [fh, hl] of HOLDS) { if (f < fh) break; if (f <= fh + hl) return fh; f -= hl; } return Math.min(F_BOW, f); }
 function targetFrame(y) {
   if (y < yOpen()) return F_OPEN;
@@ -538,7 +537,7 @@ function rigStep(now) {
 const palmL = $('#palmL');
 /* her palms: a soft warm light gathers on the mehendi and the room dims a little while the camera is there */
 function nameStep() {
-  const a = sm(326, 336, P) * (1 - sm(349, 352.5, P));
+  const a = sm(214, 224, P) * (1 - sm(238.5, 241.5, P));
   if (a < .01) { if (nameStep.v) { palmL.style.opacity = 0; nameStep.v = 0; } return; }
   const w = rig.offsetWidth, h = rig.offsetHeight, k = Math.max(w / 1080, h / 1920);
   const px = ((w - 1080 * k) / 2 + 560 * k) / w * 100, py = ((h - 1920 * k) / 2 + 960 * k) / h * 100;
@@ -588,7 +587,8 @@ function layers(y) {
   sealW.style.pointerEvents = sa > .9 ? 'auto' : 'none';
   petalsT = (P > F_TW0 + 4 && P < F_TW1 - 2) || (P > F_GUR + 4 && P < F_BOW - 3) ? 1 : 0;
   { const t = performance.now(); if (y !== layers.ly) { layers.ly = y; layers.lt = t; } const act = t - (layers.lt || 0) < 900;
-    setS($('#scrollHint'), 'opacity', opened && y < zF1 - vh * .2 ? (act ? '.25' : '.95') : '0'); }
+    const rs = layers.rs || (layers.rs = $('#wax').closest('.sheet')), endZone = rs.getBoundingClientRect().top < vh * .5 && document.documentElement.scrollHeight - y - vh > vh * .45;
+    setS($('#scrollHint'), 'opacity', opened && (y < zF1 - vh * .2 || endZone) ? (act ? '.25' : '.95') : '0'); }
   if (!wasCut && P > F_BOW + .5) { wasCut = true; flash(); } if (P < F_BOW + .2) wasCut = false;
   // stacked stationery: a sheet sinks back as the next one slides over it
   if (y > zF1 - vh && y < zC1) {

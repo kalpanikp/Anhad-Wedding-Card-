@@ -169,6 +169,7 @@ a{color:inherit}
 .f-bless{font:italic 400 3.48cqw/1.25 var(--d);color:#6a3a22;margin-top:1.3cqw}
 .f-par{font:500 3.7cqw/1.38 var(--d);color:#4a2416}
 .f-lab{color:var(--gold);line-height:1.7}
+.f-of{margin-top:.6cqw;line-height:1.4}
 .f-ak{display:flex;align-items:center;gap:2.39cqw;font:italic 400 6.74cqw/1.1 var(--d);margin:.4cqw 0}
 .f-ak span{filter:drop-shadow(0 .1cqw 0 rgba(255,255,255,.9))}
 .f-ak:before,.f-ak:after{content:"";width:5.43cqw;height:1px;background:#b48a3e}
@@ -292,18 +293,16 @@ a{color:inherit}
       <div class="pp"><div id="cardWrap"><div id="card">
         <div class="face front"><div class="inner">
           <div class="f-ik">ੴ</div>
-          <div class="f-bless">With the blessings of Waheguru Ji</div>
-          <div class="gapM"></div>
-          <div class="f-par" id="hosts"></div>
-          <div class="lab f-lab" style="margin-top:1.8cqw">invite you to the</div>
+          <div class="f-bless">With the blessings of Waheguru,</div>
+          <div class="lab f-lab" style="margin-top:1.4cqw">we invite you to the</div>
           <div class="f-ak"><span class="foil">Anand Karaj</span></div>
-          <div class="lab f-lab">of their son</div>
-          <div class="gapS"></div>
+          <div class="lab f-lab">of</div>
           <div class="f-name gN">Anhad</div>
+          <div class="lab f-lab f-of">son of</div>
+          <div class="f-par" id="hosts"></div>
           <div class="f-with">with</div>
           <div class="f-name bN">Toshi</div>
-          <div class="gapS"></div>
-          <div class="lab f-lab">daughter of</div>
+          <div class="lab f-lab f-of">daughter of</div>
           <div class="f-par" id="bpar"></div>
         </div></div>
       </div></div></div>
@@ -549,7 +548,8 @@ function layers(y) {
   sealW.style.pointerEvents = sa > .9 ? 'auto' : 'none';
   petalsT = P > F_OPEN - 12 && P < F_OPEN + 22 ? 1 : 0;
   { const t = performance.now(); if (y !== layers.ly) { layers.ly = y; layers.lt = t; } const act = t - (layers.lt || 0) < 900;
-    setS($('#scrollHint'), 'opacity', opened && y < zF1 - vh * .2 ? (act ? '.25' : '.95') : '0'); }
+    const rs = layers.rs || (layers.rs = $('#wax').closest('.sheet')), endZone = rs.getBoundingClientRect().top < vh * .5 && document.documentElement.scrollHeight - y - vh > vh * .45;
+    setS($('#scrollHint'), 'opacity', opened && (y < zF1 - vh * .2 || endZone) ? (act ? '.25' : '.95') : '0'); }
   if (!wasCut && P > F_BOW + .5) { wasCut = true; flash(); } if (P < F_BOW + .2) wasCut = false;
   // stacked stationery: a sheet sinks back as the next one slides over it
   if (y > zF1 - vh && y < zC1) {
