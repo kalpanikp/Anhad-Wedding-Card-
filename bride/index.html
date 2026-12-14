@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toshi & Anhad · Anand Karaj</title>
 <meta name="theme-color" content="#140c07">
-<link rel="preload" as="image" href="a/poster.webp?v=24">
+<link rel="preload" as="image" href="a/poster.webp?v=25">
 <link rel="preload" as="image" href="a/seal.webp">
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cormorant-garamond-latin-300-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cinzel-latin-500-normal.woff2" crossorigin>
@@ -37,14 +37,14 @@ body{font-family:var(--d);color:var(--ivory);-webkit-font-smoothing:antialiased;
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=24) center/cover;filter:blur(30px) brightness(.3);z-index:0}
+#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=25) center/cover;filter:blur(30px) brightness(.3);z-index:0}
 #col{position:relative;width:var(--W);margin:0 auto;z-index:1;container-type:inline-size}
 .lab{font:500 2.4cqw/1.6 var(--l);letter-spacing:.26em;padding-left:.26em;text-transform:uppercase}
 .L{position:absolute;inset:0;width:100%;height:100%}
 .foil{background:var(--goldfoil);background-size:260% 100%;background-position:calc(var(--sh,0) * 100%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 .12cqw 0 rgba(255,255,255,.85)) drop-shadow(0 -.05cqw 0 rgba(70,40,10,.3))}
 
 /* the camera: one sticky layer behind the whole page */
-#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=24) center/cover;z-index:0}
+#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=25) center/cover;z-index:0}
 #cam canvas,#cam img.L,#cam video{position:absolute;inset:0;width:100%;height:100%}
 #cam img.L,#cam video{object-fit:cover}
 #hd{opacity:0}
@@ -53,7 +53,7 @@ a{color:inherit}
 @keyframes bkd{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.17) translate3d(0,-1.6%,0)}}
 #film{object-fit:cover;background:#140c07}
 #cv{opacity:0;transition:opacity .35s}
-#palmL{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 34% 22% at var(--px,55%) var(--py,50%),rgba(255,228,175,.42) 0%,rgba(255,214,150,.16) 48%,rgba(255,214,150,0) 72%),radial-gradient(ellipse 62% 48% at var(--px,55%) var(--py,50%),rgba(0,0,0,0) 40%,rgba(18,6,2,.6) 100%)}
+#palmL{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 34% 22% at var(--px,55%) var(--py,50%),rgba(255,228,175,.16) 0%,rgba(255,214,150,.06) 48%,rgba(255,214,150,0) 72%),radial-gradient(ellipse 62% 48% at var(--px,55%) var(--py,50%),rgba(0,0,0,0) 40%,rgba(18,6,2,.6) 100%)}
 #veil{background:rgba(18,8,4,1);opacity:0;pointer-events:none}
 #bloom{background:radial-gradient(ellipse at 50% 55%,rgba(255,236,196,.95),rgba(255,214,150,.5) 40%,rgba(255,200,130,0) 75%);opacity:0;transition:opacity .3s;pointer-events:none}
 #vig{background:radial-gradient(ellipse 120% 90% at 50% 46%,transparent 58%,rgba(10,5,2,.5));pointer-events:none}
@@ -270,7 +270,7 @@ a{color:inherit}
 <div id="backdrop"></div>
 <div id="col">
   <div id="cam">
-    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=24" poster="a/poster.webp?v=24" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="palmL"></div><canvas id="cv" class="L"></canvas>
+    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=25" poster="a/poster.webp?v=25" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="palmL"></div><canvas id="cv" class="L"></canvas>
     <img id="hd" class="L" alt=""></div>
     <img id="bk" class="L" src="a/bk.webp?v=9" alt="">
     <div id="seam"></div>
@@ -414,7 +414,7 @@ const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 
 
 /* =========================================================
    FRAMES — two tiers from the 2K master:
-   LO (540px) for the whole film, always ready, smooth while moving;
+   LO (720px) for the whole film, always ready, smooth while moving;
    HI (1080px AVIF) streamed around the camera, takes over as it slows.
    ========================================================= */
 const J_N = 427, F_OPEN = 61, F_BOW = 366.5, F_DUSK0 = 367, F_END = 426, F_GUR = 311, OPEN_SHARE = .1;
@@ -430,7 +430,7 @@ const pad = i => String(i).padStart(3, '0');
    The short intro (seal → curtains) is a streamed video.
    ========================================================= */
 const film = $('#film'), cam = $('#cam'), hd = $('#hd'), op = film, cv = $('#cv'), cx = cv.getContext('2d', { alpha: false });
-const FPS12 = 12, AV = '24';
+const FPS12 = 12, AV = '25';
 let P = 0, Pt = 0, Pprev = 0, camV = 0, dirty = false, mode = 'video';
 const hiFeed = () => {}, hdShow = () => {}, loadRange = () => {}, netPlan = () => {};
 let W = 0, H = 0, CS = 1;
