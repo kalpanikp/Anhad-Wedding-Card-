@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toshi & Anhad · Anand Karaj</title>
 <meta name="theme-color" content="#140c07">
-<link rel="preload" as="image" href="a/poster.webp?v=28">
+<link rel="preload" as="image" href="a/poster.webp?v=29">
 <link rel="preload" as="image" href="a/seal.webp">
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cormorant-garamond-latin-300-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="a/f2/cinzel-latin-500-normal.woff2" crossorigin>
@@ -37,14 +37,14 @@ body{font-family:var(--d);color:var(--ivory);-webkit-font-smoothing:antialiased;
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=28) center/cover;filter:blur(30px) brightness(.3);z-index:0}
+#backdrop{position:fixed;inset:-40px;background:#140c07 url(a/poster_tiny.jpg?v=29) center/cover;filter:blur(30px) brightness(.3);z-index:0}
 #col{position:relative;width:var(--W);margin:0 auto;z-index:1;container-type:inline-size}
 .lab{font:500 2.4cqw/1.6 var(--l);letter-spacing:.26em;padding-left:.26em;text-transform:uppercase}
 .L{position:absolute;inset:0;width:100%;height:100%}
 .foil{background:var(--goldfoil);background-size:260% 100%;background-position:calc(var(--sh,0) * 100%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 .12cqw 0 rgba(255,255,255,.85)) drop-shadow(0 -.05cqw 0 rgba(70,40,10,.3))}
 
 /* the camera: one sticky layer behind the whole page */
-#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=28) center/cover;z-index:0}
+#cam{position:sticky;top:0;height:100vh;overflow:hidden;margin-bottom:-100vh;background:#140c07 url(a/poster_tiny.jpg?v=29) center/cover;z-index:0}
 #cam canvas,#cam img.L,#cam video{position:absolute;inset:0;width:100%;height:100%}
 #cam img.L,#cam video{object-fit:cover}
 #hd{opacity:0}
@@ -138,7 +138,7 @@ a{color:inherit}
 #rail .dm.now:before{transform:rotate(45deg) scale(1.25);background:#fff0c4;box-shadow:0 0 8px 2px rgba(255,214,140,.8)}
 #rail .rl{position:absolute;right:13px;top:0;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;padding:14px 0;font:600 9.5px/1 var(--l);letter-spacing:.26em;text-transform:uppercase;color:#fbefd6;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4);opacity:0;transition:opacity .5s,transform .5s var(--ease)}
 #rail .rl.show{opacity:1}
-#filmZone{height:780vh}
+#filmZone{height:860vh}
 
 /* ── the stationery suite: cotton-paper cards that stack as you scroll ── */
 #suite{position:relative;z-index:1;padding-top:0}
@@ -270,7 +270,7 @@ a{color:inherit}
 <div id="backdrop"></div>
 <div id="col">
   <div id="cam">
-    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=28" poster="a/poster.webp?v=28" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="palmL"></div><canvas id="cv" class="L"></canvas>
+    <div id="rig" class="L"><video id="film" class="L" src="a/film.mp4?v=29" poster="a/poster.webp?v=29" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><canvas id="cv" class="L"></canvas><div id="palmL"></div><canvas id="cv" class="L"></canvas>
     <img id="hd" class="L" alt=""></div>
     <img id="bk" class="L" src="a/bk.webp?v=9" alt="">
     <div id="seam"></div>
@@ -417,10 +417,10 @@ const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 
    LO (720px) for the whole film, always ready, smooth while moving;
    HI (1080px AVIF) streamed around the camera, takes over as it slows.
    ========================================================= */
-const J_N = 400, F_OPEN = 61, F_BOW = 339.5, F_DUSK0 = 340, F_END = 399, F_GUR = 284, OPEN_SHARE = .1;
+const J_N = 446, F_OPEN = 61, F_BOW = 385.5, F_DUSK0 = 386, F_END = 445, F_GUR = 330, OPEN_SHARE = .1;
 /* one continuous shot: veil curtains part 0–60 · drift to her 60–67 · mother's chunni over her eyes 67–117 · twirl 117–178 · Ganesh 178–273 · mother's palla 273–333 · the palla leads to him 333–358 · walking to the Gurdwara together 358–414 · Gurdwara at sunset 415–474 */
-const F_TW0 = 67, F_TW1 = 120, F_POV = 120, F_PAL = 198, F_MID = 90;
-const NF = 400, CUT_AT = 339, T_OPEN = 5.08;
+const F_TW0 = 67, F_TW1 = 120, F_POV = 120, F_PAL = 244, F_MID = 90;
+const NF = 446, CUT_AT = 385, T_OPEN = 5.08;
 const pad = i => String(i).padStart(3, '0');
 /* =========================================================
    FILM — the scroll drives the film frame by frame, like the groom
@@ -430,7 +430,7 @@ const pad = i => String(i).padStart(3, '0');
    The short intro (seal → curtains) is a streamed video.
    ========================================================= */
 const film = $('#film'), cam = $('#cam'), hd = $('#hd'), op = film, cv = $('#cv'), cx = cv.getContext('2d', { alpha: false });
-const FPS12 = 12, AV = '28';
+const FPS12 = 12, AV = '29';
 let P = 0, Pt = 0, Pprev = 0, camV = 0, dirty = false, mode = 'video';
 const hiFeed = () => {}, hdShow = () => {}, loadRange = () => {}, netPlan = () => {};
 let W = 0, H = 0, CS = 1;
@@ -454,7 +454,7 @@ function measure() {
 const yOpen = () => zF0 + (zF1 - zF0) * OPEN_SHARE;
 /* moments the film holds on while the guest keeps scrolling: [frame, length in frame-units of scroll] */
 /* slow zones instead of dead stops: [start frame, frames it spans, extra scroll] — the film keeps moving, just gently */
-const HOLDS = [[136, 12, 22], [178, 18, 42]], HOLD_SUM = HOLDS.reduce((a, h) => a + h[2], 0), FILM_L = F_BOW - F_OPEN + HOLD_SUM;
+const HOLDS = [[136, 12, 22], [178, 16, 30]], HOLD_SUM = HOLDS.reduce((a, h) => a + h[2], 0), FILM_L = F_BOW - F_OPEN + HOLD_SUM;
 function filmAt(q) { let f = F_OPEN + q * FILM_L; for (const [fh, sp, ex] of HOLDS) { if (f < fh) break; if (f <= fh + sp + ex) return fh + (f - fh) * sp / (sp + ex); f -= ex; } return Math.min(F_BOW, f); }
 function targetFrame(y) {
   if (y < yOpen()) return F_OPEN;
@@ -538,7 +538,7 @@ function rigStep(now) {
 const palmL = $('#palmL');
 /* her palms: a soft warm light gathers on the mehendi and the room dims a little while the camera is there */
 function nameStep() {
-  const a = sm(189, 195, P) * (1 - sm(197, 199, P)) * .6;
+  const a = sm(196, 204, P) * (1 - sm(238, 244, P)) * .6;
   if (a < .01) { if (nameStep.v) { palmL.style.opacity = 0; nameStep.v = 0; } return; }
   const w = rig.offsetWidth, h = rig.offsetHeight, k = Math.max(w / 1080, h / 1920);
   const px = ((w - 1080 * k) / 2 + 545 * k) / w * 100, py = ((h - 1920 * k) / 2 + 880 * k) / h * 100;
